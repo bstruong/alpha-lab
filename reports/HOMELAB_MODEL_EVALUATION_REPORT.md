@@ -1,4 +1,6 @@
-# Homelab Model Evaluation Report: Qwen 3.6 MoE, GLM-4.7 REAP, Qwen 2.5 14B, and the Gemma 4 Family
+# Homelab Model Evaluation Report: Qwen 3.6 MoE, GLM-4.7 REAP, Qwen 2.5 14B, and the Gemma 4 Family — HISTORICAL
+
+> **Historical.** Preserved for reference only. Linked run artifacts, active qualifications, or unpublished companion files from the original campaign may be absent from this checkout; broken relative targets were delinked or redirected to the Phase 0 archive. This report does **not** claim a current evidence index.
 
 **Evaluation Date:** October 16–17, 2026  
 **Node:** Lab host (`lab-node`)  
@@ -202,26 +204,26 @@ To maintain zero idle power consumption and free all resources for other homelab
 ### Official Qualification Artifacts (`omega.qualification.v1`)
 
 #### Coder Role
-- **Qwen 3.6 35B MoE Coder (Pass@1: 1.0):** [`qualifications/qwen36-coder-hybrid__coder__shipping.json`](../qualifications/qwen36-coder-hybrid__coder__shipping.json)
-- **GLM-4.7 Flash REAP Coder (Pass@1: 0.78):** [`qualifications/glm47-reap__coder__shipping.json`](../qualifications/glm47-reap__coder__shipping.json)
+- **Qwen 3.6 35B MoE Coder (Pass@1: 1.0):** `qualifications/qwen36-coder-hybrid__coder__shipping.json`
+- **GLM-4.7 Flash REAP Coder (Pass@1: 0.78):** `qualifications/glm47-reap__coder__shipping.json`
 
 #### Sanitizer Role
-- **Qwen 3.6 35B MoE Sanitizer (Pass@1: 1.0):** [`qualifications/qwen36-coder-hybrid__sanitizer__shipping.json`](../qualifications/qwen36-coder-hybrid__sanitizer__shipping.json)
-- **GLM-4.7 Flash REAP Sanitizer (Pass@1: 1.0):** [`qualifications/glm47-reap__sanitizer__shipping.json`](../qualifications/glm47-reap__sanitizer__shipping.json)
-- **Qwen 2.5 Coder 14B Sanitizer (Pass@1: 1.0):** [`qualifications/qwen25-coder-14b__sanitizer__shipping.json`](../qualifications/qwen25-coder-14b__sanitizer__shipping.json)
+- **Qwen 3.6 35B MoE Sanitizer (Pass@1: 1.0):** [`qualifications/qwen36-coder-hybrid__sanitizer__shipping.json`](../qualifications/archive-v2-pre-simplification/qwen36-coder-hybrid__sanitizer__shipping.json)
+- **GLM-4.7 Flash REAP Sanitizer (Pass@1: 1.0):** `qualifications/glm47-reap__sanitizer__shipping.json`
+- **Qwen 2.5 Coder 14B Sanitizer (Pass@1: 1.0):** [`qualifications/qwen25-coder-14b__sanitizer__shipping.json`](../qualifications/archive-v2-pre-simplification/qwen25-coder-14b__sanitizer__shipping.json)
 
 #### Extractor Role
-- **Qwen 3.6 35B MoE Extractor (Pass@1: 1.0):** [`qualifications/qwen36-coder-hybrid__extractor__shipping.json`](../qualifications/qwen36-coder-hybrid__extractor__shipping.json)
-- **GLM-4.7 Flash REAP Extractor (Pass@1: 1.0):** [`qualifications/glm47-reap__extractor__shipping.json`](../qualifications/glm47-reap__extractor__shipping.json)
-- **Qwen 2.5 Coder 14B Extractor (Pass@1: 1.0):** [`qualifications/qwen25-coder-14b__extractor__shipping.json`](../qualifications/qwen25-coder-14b__extractor__shipping.json)
+- **Qwen 3.6 35B MoE Extractor (Pass@1: 1.0):** [`qualifications/qwen36-coder-hybrid__extractor__shipping.json`](../qualifications/archive-v2-pre-simplification/qwen36-coder-hybrid__extractor__shipping.json)
+- **GLM-4.7 Flash REAP Extractor (Pass@1: 1.0):** [`qualifications/glm47-reap__extractor__shipping.json`](../qualifications/archive-v2-pre-simplification/glm47-reap__extractor__shipping.json)
+- **Qwen 2.5 Coder 14B Extractor (Pass@1: 1.0):** `qualifications/qwen25-coder-14b__extractor__shipping.json`
 
 #### Triager Role (New Battery)
-- **Gemma 4 E4B Triager (Pass@1: 1.0):** [`qualifications/gemma4-4b__triager__shipping.json`](../qualifications/gemma4-4b__triager__shipping.json)
-- **Gemma 4 12B Triager (Pass@1: 1.0):** [`qualifications/gemma4-12b__triager__shipping.json`](../qualifications/gemma4-12b__triager__shipping.json)
-- **Gemma 4 27B Triager (Pass@1: 1.0):** [`qualifications/gemma4-27b__triager__shipping.json`](../qualifications/gemma4-27b__triager__shipping.json)
-- **Qwen 2.5 Coder 14B Triager (Pass@1: 1.0):** [`qualifications/qwen25-coder-14b__triager__shipping.json`](../qualifications/qwen25-coder-14b__triager__shipping.json)
-- **Qwen 3.6 35B MoE Triager (Pass@1: 1.0):** [`qualifications/qwen36-coder-hybrid__triager__shipping.json`](../qualifications/qwen36-coder-hybrid__triager__shipping.json)
-- **GLM-4.7 Flash REAP Triager (Pass@1: 0.75):** [`qualifications/glm47-reap__triager__shipping.json`](../qualifications/glm47-reap__triager__shipping.json)
+- **Gemma 4 E4B Triager (Pass@1: 1.0):** [`qualifications/gemma4-4b__triager__shipping.json`](../qualifications/archive-v2-pre-simplification/gemma4-4b__triager__shipping.json)
+- **Gemma 4 12B Triager (Pass@1: 1.0):** [`qualifications/gemma4-12b__triager__shipping.json`](../qualifications/archive-v2-pre-simplification/gemma4-12b__triager__shipping.json)
+- **Gemma 4 27B Triager (Pass@1: 1.0):** [`qualifications/gemma4-27b__triager__shipping.json`](../qualifications/archive-v2-pre-simplification/gemma4-27b__triager__shipping.json)
+- **Qwen 2.5 Coder 14B Triager (Pass@1: 1.0):** [`qualifications/qwen25-coder-14b__triager__shipping.json`](../qualifications/archive-v2-pre-simplification/qwen25-coder-14b__triager__shipping.json)
+- **Qwen 3.6 35B MoE Triager (Pass@1: 1.0):** [`qualifications/qwen36-coder-hybrid__triager__shipping.json`](../qualifications/archive-v2-pre-simplification/qwen36-coder-hybrid__triager__shipping.json)
+- **GLM-4.7 Flash REAP Triager (Pass@1: 0.75):** `qualifications/glm47-reap__triager__shipping.json`
 
 ### Complete Run Reports
 - **Multi-Account Email Triage Master Report:** [`reports/EMAIL_TRIAGE_EVALUATION_REPORT.md`](EMAIL_TRIAGE_EVALUATION_REPORT.md)

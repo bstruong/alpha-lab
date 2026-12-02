@@ -6,13 +6,23 @@
 set -euo pipefail
 
 SCENARIO_ID="${1:-ikigai-dot}"
-LAB_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-ALPHA_REPO="${ALPHA_REPO:-/home/brian/Projects/alpha}"
+
+if [[ -z "${ALPHA_LAB_ROOT:-}" ]]; then
+  echo "FAIL: set ALPHA_LAB_ROOT to your alpha-lab checkout" >&2
+  exit 1
+fi
+if [[ -z "${ALPHA_REPO:-}" ]]; then
+  echo "FAIL: set ALPHA_REPO to your alpha checkout" >&2
+  exit 1
+fi
+
+LAB_ROOT="$(cd "$ALPHA_LAB_ROOT" && pwd)"
+ALPHA_REPO="$(cd "$ALPHA_REPO" && pwd)"
 OUT_DIR="${LAB_ROOT}/baselines/${SCENARIO_ID}"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 
 [[ -d "$ALPHA_REPO" ]] || { echo "FAIL: ALPHA_REPO not found: $ALPHA_REPO" >&2; exit 1; }
-[[ -d "$LAB_ROOT/scenarios/$SCENARIO_ID" ]] || { echo "FAIL: scenario missing" >&2; exit 1; }
+[[ -d "$LAB_ROOT/scenarios/$SCENARIO_ID" ]] || { echo "FAIL: scenario missing under ALPHA_LAB_ROOT" >&2; exit 1; }
 
 HASH_JSON="$(python3 "$LAB_ROOT/scripts/lib/content_hash.py" scenario "$LAB_ROOT" "$SCENARIO_ID")"
 SCENARIO_HASH="$(python3 -c 'import json,sys; print(json.load(sys.stdin)["scenario_hash"])' <<<"$HASH_JSON")"

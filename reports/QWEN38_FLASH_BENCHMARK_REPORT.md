@@ -1,4 +1,6 @@
-# Qwen 3.8 Flash Benchmark Report (Workstation)
+# Qwen 3.8 Flash Benchmark Report (Workstation) — HISTORICAL
+
+> **Historical.** Preserved for reference only. Linked run artifacts, active qualifications, or unpublished companion files from the original campaign may be absent from this checkout; broken relative targets were delinked or redirected to the Phase 0 archive. This report does **not** claim a current evidence index.
 
 **Canonical aggregate** of Flash benchmark iterations on Workstation.  
 **Date range:** 2026-10-07 (v1 exploratory → v3 full suite → v3+ Module 1+2 refresh)  
@@ -12,9 +14,9 @@ Related artifacts:
 | [`frontier_full_eval.json`](frontier_full_eval.json) | Merged machine-readable results |
 | [`module1_telemetry.json`](module1_telemetry.json) / [`module2_spec_traps.json`](module2_spec_traps.json) | Per-module dumps for latest Flash M1+M2 |
 | [`STACK_TECHNOLOGY_BRIEF.md`](STACK_TECHNOLOGY_BRIEF.md) | Deep stack research (llama.cpp / Pi / spec-wins / fork wiki) |
-| [`NEXT_BENCHMARK_RUN.md`](NEXT_BENCHMARK_RUN.md) | How to re-run modules (engine start required) |
+| `NEXT_BENCHMARK_RUN.md` | How to re-run modules (engine start required) |
 | [`AGENT_HANDOFF.md`](AGENT_HANDOFF.md) | Short session status pointer |
-| [`HYPERBOLIC_LEGACY_FILE_NOTE.md`](HYPERBOLIC_LEGACY_FILE_NOTE.md) | Root-cause note for accidental HTC leftover |
+| `HYPERBOLIC_LEGACY_FILE_NOTE.md` | Root-cause note for accidental HTC leftover |
 
 Historical host logs (not in git): `/tmp/frontier_benchmark.log`, `/tmp/frontier_benchmark_v3.log`, `/tmp/frontier_m1_flash.log`, `/tmp/frontier_m2_flash.log`.
 
