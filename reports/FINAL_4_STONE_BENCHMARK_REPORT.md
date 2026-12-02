@@ -1,4 +1,6 @@
-# Comprehensive 4-Stone Benchmark Report: 3-Run Statistical Evaluation
+# Comprehensive 4-Stone Benchmark Report: 3-Run Statistical Evaluation — HISTORICAL
+
+> **Historical.** Preserved for reference only. Linked run artifacts, active qualifications, or unpublished companion files from the original campaign may be absent from this checkout; broken relative targets were delinked or redirected to the Phase 0 archive. This report does **not** claim a current evidence index.
 
 **Evaluation Date:** October 10, 2026  
 **Test Hardware:** AMD Ryzen 7 9700X (8C/16T, 32 MiB L3) | 32 GB DDR5-6000 CL36 (2×16 GB) | NVIDIA GeForce RTX 3060 12GB | Samsung 990 Pro  
@@ -103,7 +105,7 @@ Tested retrieval accuracy of cryptographic secret (`VAULT-ALPHA-7729-OMEGA`) pla
 - **Qwen 3.6 Hybrid (`qwen36-coder-hybrid`):** Requires **23.21 GB** host RAM with 10.72 GB VRAM on the RTX 3060. With `mlock` active, all weights remain pinned in physical memory with zero disk paging.
 
 ### Production Promotion
-- Updated [`engine/workstation.env`](../engine/workstation.env):
+- Updated `engine/workstation.env`:
   ```bash
   DEFAULT_PRESET="qwen36-coder-hybrid"
   ```

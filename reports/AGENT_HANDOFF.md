@@ -1,4 +1,6 @@
-# Handoff: Qwen 3.8 Flash benchmark
+# Handoff: Qwen 3.8 Flash benchmark — HISTORICAL
+
+> **Historical.** Preserved for reference only. Linked run artifacts, active qualifications, or unpublished companion files from the original campaign may be absent from this checkout; broken relative targets were delinked or redirected to the Phase 0 archive. This report does **not** claim a current evidence index.
 
 **Read first:** [`QWEN38_FLASH_BENCHMARK_REPORT.md`](QWEN38_FLASH_BENCHMARK_REPORT.md)
 
@@ -16,7 +18,7 @@
 - Scorecard: [`FRONTIER_EVAL_SCORECARD.md`](FRONTIER_EVAL_SCORECARD.md)
 - JSON: [`frontier_full_eval.json`](frontier_full_eval.json), [`module1_telemetry.json`](module1_telemetry.json), [`module2_spec_traps.json`](module2_spec_traps.json)
 - Stack brief: [`STACK_TECHNOLOGY_BRIEF.md`](STACK_TECHNOLOGY_BRIEF.md)
-- Re-run notes: [`NEXT_BENCHMARK_RUN.md`](NEXT_BENCHMARK_RUN.md)
+- Re-run notes: `NEXT_BENCHMARK_RUN.md`
 - Host logs (historical only): `/tmp/frontier_m1_flash.log`, `/tmp/frontier_m2_flash.log`, `/tmp/frontier_benchmark_v3.log`
 
 ## Runners

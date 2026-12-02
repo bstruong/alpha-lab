@@ -1,6 +1,8 @@
-# Stack Technology Brief
+# Stack Technology Brief — HISTORICAL
 
-> Generated from the [Deep dive local AI stack](bf74dcd8-b336-4082-893c-f0475b4ddbd1) research pass.
+> **Historical.** Preserved for reference only. Linked run artifacts, active qualifications, or unpublished companion files from the original campaign may be absent from this checkout; broken relative targets were delinked or redirected to the Phase 0 archive. This report does **not** claim a current evidence index.
+
+> Generated from the Deep dive local AI stack research pass.
 > Sources: ggml-org/llama.cpp, earendil-works/pi, thecodacus/spec-wins, GenerelSchwerz/llama.cpp wiki.
 
 # Workstation local AI stack: research report

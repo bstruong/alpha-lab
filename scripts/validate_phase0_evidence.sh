@@ -88,23 +88,23 @@ PY
 ok "archived JSON parse + OPS_TRUST Own-route scan"
 
 # 4) Evidence-index consumer fail-closed: Alpha top-level load returns empty
-if [[ -d /home/brian/Projects/alpha ]]; then
-  (
-    cd /home/brian/Projects/alpha
-    ALPHA_ROOT="$ROOT" mise exec -- ruby -e '
-      require_relative "lib/alpha"
-      dir = Alpha.config.qualifications_dir
-      loaded = Alpha::QualificationManifest.load_all(dir)
-      active = Alpha::QualificationManifest.active(dir)
-      abort("fail-closed violated: load_all returned #{loaded.size}") unless loaded.empty?
-      abort("fail-closed violated: active returned #{active.size}") unless active.empty?
-      puts "alpha_load_all=0 alpha_active=0 qualifications_dir=#{dir} => Review required"
-    '
-  ) || fail "Alpha evidence-index consumer did not fail closed"
-  ok "Alpha load_all/active empty against alpha-lab (Review required)"
-else
-  echo "SKIP: /home/brian/Projects/alpha not present for consumer check"
+if [[ -z "${ALPHA_REPO:-}" ]]; then
+  fail "set ALPHA_REPO to your alpha checkout"
 fi
+[[ -d "$ALPHA_REPO" ]] || fail "ALPHA_REPO not found: $ALPHA_REPO"
+(
+  cd "$ALPHA_REPO"
+  ALPHA_ROOT="$ROOT" mise exec -- ruby -e '
+    require_relative "lib/alpha"
+    dir = Alpha.config.qualifications_dir
+    loaded = Alpha::QualificationManifest.load_all(dir)
+    active = Alpha::QualificationManifest.active(dir)
+    abort("fail-closed violated: load_all returned #{loaded.size}") unless loaded.empty?
+    abort("fail-closed violated: active returned #{active.size}") unless active.empty?
+    puts "alpha_load_all=0 alpha_active=0 qualifications_dir=#{dir} => Review required"
+  '
+) || fail "Alpha evidence-index consumer did not fail closed"
+ok "Alpha load_all/active empty against alpha-lab (Review required)"
 
 # 5) No active Own / Unattended claims in live ops docs
 if rg -n '\| Own \||Unattended:' notes/OPS_TRUST.md >/dev/null; then

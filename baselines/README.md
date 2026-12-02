@@ -26,13 +26,14 @@ Both files must embed:
 ## Record (diagnostic / Watchtower Job)
 
 Prefer recording inside a Watchtower campaign Job. A laptop may run the same
-script only as a **non-promotable diagnostic** (local Alpha + `ALPHA_ROOT` lab):
+script only as a **non-promotable diagnostic** (local Alpha + lab checkout):
 
 ```bash
 # From a machine that can invoke Alpha; graded suite promotion still requires
 # Watchtower Jobs for model evidence — these controls are zero-model integrity.
-export ALPHA_ROOT=/home/brian/Projects/alpha-lab
-export ALPHA_REPO=/home/brian/Projects/alpha
+# Both env vars are required (script fails if unset).
+export ALPHA_LAB_ROOT=/path/to/alpha-lab
+export ALPHA_REPO=/path/to/alpha
 ./scripts/record-scenario-baselines.sh ikigai-dot
 ```
 

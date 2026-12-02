@@ -1,11 +1,13 @@
-# Gemma 4 27B / 26B-A4B Instruct (`gemma4-27b`) Evaluation Report: Email Triage Battery
+# Gemma 4 27B / 26B-A4B Instruct (`gemma4-27b`) Evaluation Report: Email Triage Battery — HISTORICAL
+
+> **Historical.** Preserved for reference only. Linked run artifacts, active qualifications, or unpublished companion files from the original campaign may be absent from this checkout; broken relative targets were delinked or redirected to the Phase 0 archive. This report does **not** claim a current evidence index.
 
 **Evaluation Date:** October 17, 2026  
 **Node:** Lab host (`lab-node`)  
 **Hardware Profile:** AMD Ryzen 7 9700X (8C/16T, 32 MiB L3) | 32 GB DDR5-6000 CL36 | NVIDIA GeForce RTX 3060 12GB | Samsung 990 Pro NVMe  
 **Model Under Test:** `gemma4-27b` (`bartowski/google_gemma-4-26B-A4B-it-GGUF`, `Q4_K_M`, 15.86 GB file size, 25.2B total / 4B active parameters MoE)  
-**Run ID:** [`20261017T175836Z-email-triage`](../results/runs/20261017T175836Z-email-triage/summary.json)  
-**Qualification:** [`qualifications/gemma4-27b__triager__shipping.json`](../qualifications/gemma4-27b__triager__shipping.json) (`role: triager`, Pass@1 = `1.00`)
+**Run ID:** `20261017T175836Z-email-triage`  
+**Qualification:** [`qualifications/gemma4-27b__triager__shipping.json`](../qualifications/archive-v2-pre-simplification/gemma4-27b__triager__shipping.json) (`role: triager`, Pass@1 = `1.00`)
 
 ---
 
@@ -179,6 +181,6 @@ With all three Gemma 4 tiers evaluated and qualified, a clear division of labor 
 
 ## 4. Run & Qualification Artifacts
 
-- **Alpha Summary JSON:** [`results/runs/20261017T175836Z-email-triage/summary.json`](../results/runs/20261017T175836Z-email-triage/summary.json)
+- **Alpha Summary JSON:** `results/runs/20261017T175836Z-email-triage/summary.json`
 - **Alpha Markdown Report:** [`../reports/20261017T175836Z-email-triage.md`](20261017T175836Z-email-triage.md)
-- **Qualification Record:** [`qualifications/gemma4-27b__triager__shipping.json`](../qualifications/gemma4-27b__triager__shipping.json)
+- **Qualification Record:** [`qualifications/gemma4-27b__triager__shipping.json`](../qualifications/archive-v2-pre-simplification/gemma4-27b__triager__shipping.json)
