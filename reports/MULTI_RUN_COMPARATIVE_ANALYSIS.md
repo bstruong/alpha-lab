@@ -19,7 +19,7 @@ Across **3 independent, consecutive executions** of Module 1 (Hardware & Telemet
    - **Qwen 3.6 35B:** **3 / 3 PASS** across all 3 runs under the v3+ harness (100% pass rate).  
    *Note: This overturns the legacy "0/3 FAIL" note in earlier summaries, proving that under proper execution oracles and prompt-cache isolation, Qwen 3.6 reliably produces compliant code.*
 3. **Throughput vs. Memory Trade-Off:**
-   - **Qwen 3.6 35B** delivers **~27–31% faster decode throughput** (46.9 tok/s at 2k vs. 35.7 tok/s for GLM).
+   - **Qwen 3.6 35B** delivers **~27-31% faster decode throughput** (46.9 tok/s at 2k vs. 35.7 tok/s for GLM).
    - **GLM-4.7 Flash REAP** operates with **~7.4 GB lower host RAM footprint** (19.6 GB vs. 27.0 GB) and **~716 MB lower VRAM footprint** (6.19 GB vs. 6.91 GB), providing vastly superior system safety on a 32GB workstation.
    - At 2,000 context, **GLM-4.7 Flash REAP** delivers a faster TTFT (**1.37 s** vs. **1.59 s**).
 

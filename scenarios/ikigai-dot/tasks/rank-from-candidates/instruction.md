@@ -1,5 +1,5 @@
 You are applying **Ikigai Dot ranking rules** to candidates already produced by deterministic CRM code.
-Do not invent contacts. Do not re-filter using judgment — only **sort** the given candidates with the rules below.
+Do not invent contacts. Do not re-filter using judgment: only **sort** the given candidates with the rules below.
 
 ### Ranking rules (apply in order)
 
@@ -25,8 +25,8 @@ Do not invent contacts. Do not re-filter using judgment — only **sort** the gi
 
 | contact_name | kind | next_follow_up_due | captured_on | notes |
 |---|---|---|---|---|
-| Sam Okonkwo | *(not a candidate — next_follow_up_due 2026-11-20, not due)* | 2026-11-20 | — | exclude |
-| Promo Digest | *(not a candidate — newsletter noise filter)* | — | — | exclude |
-| Maya Chen | follow_up_due | 2026-10-27 | — | score 18 |
-| Jordan Lee | stale_prospect | — | 2026-10-15 | last_contacted_at null |
-| Sunday Checklist | sunday_gap | — | — | followed_up_new_contacts=false |
+| Sam Okonkwo | *(not a candidate: next_follow_up_due 2026-11-20, not due)* | 2026-11-20 | - | exclude |
+| Promo Digest | *(not a candidate: newsletter noise filter)* | - |: | exclude |
+| Maya Chen | follow_up_due | 2026-10-27 | - | score 18 |
+| Jordan Lee | stale_prospect | - | 2026-10-15 | last_contacted_at null |
+| Sunday Checklist | sunday_gap | - |: | followed_up_new_contacts=false |

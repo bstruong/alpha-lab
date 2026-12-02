@@ -29,7 +29,7 @@ Evaluated for: `<scenario_id>` / `<evaluation mode>` / protocol `alpha-lab.held_
 - Runtime identity: runner=`<digest>` · jarvis=`<digest>` · model=`<id/sha>`
 - Evidence expires when: model, prompt, fixture, runtime, harness, or infrastructure identity changes; or qualification TTL elapses
 - Coverage vs reliability: coverage=`<tasks attempted>`; reliability=`<per-task N/D across seeds>` (or “reliability not yet measured”)
-- Observed success language only — never “100% confidence”
+- Observed success language only: never “100% confidence”
 
 ## Supporting evidence
 

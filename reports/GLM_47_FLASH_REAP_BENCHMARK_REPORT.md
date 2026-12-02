@@ -4,7 +4,7 @@
 **Date:** 2026-10-10  
 **Evaluated Model:** `GLM-4.7-Flash-REAP-23B-A3B-Q4_K_M.gguf` (14.0 GB / 13.14 GiB, 23B total / ~3B active MoE)  
 **Preset:** `[glm47-reap]` in `engine/models.ini`  
-**Harness:** Alpha Benchmark Suite v3+ (Independent Modules 1–3, reproducible sampling: `temp 0`, `seed 12345`, `cache_prompt false`, automated slot erase, hidden execution oracles)
+**Harness:** Alpha Benchmark Suite v3+ (Independent Modules 1-3, reproducible sampling: `temp 0`, `seed 12345`, `cache_prompt false`, automated slot erase, hidden execution oracles)
 
 ---
 
@@ -17,9 +17,9 @@ This report delivers the comprehensive benchmarking and architecture evaluation 
    - At **2,000 context**, GLM-4.7 Flash REAP delivers **35.49 tok/s** decode (a **16.7× speedup** over Qwen 3.8 Flash's 2.13 tok/s) and a **1.367 s TTFT** (**10.4× faster**).
    - At **8,000 context**, it sustains **31.72 tok/s** decode (**31.4× faster** than Qwen 3.8 Flash's 1.01 tok/s) with a **7.036 s TTFT** (**4.3× faster**).
 2. **Clean Sweep on Cognitive Spec Traps (3/3 PASS):**
-   - **Test A (Precision Guard):** ✅ **PASS** — Flawlessly substituted `decimal.Decimal` across the limiter and test fixtures; verified by the hidden execution oracle and an automated pytest run (1 passed in 0.00s).
-   - **Test B (Dependency Consistency):** ✅ **PASS** — Successfully cascaded `(tenant_id, user_id, amount)` signature across `core/limiter.py`, `storage/redis.py`, `middleware/http.py`, and `tests/test_integration.py`.
-   - **Test C (Named Deliverables & Scratchpad):** ✅ **PASS** — Emitted both required `merge_sort` (iterative) and `fib` deliverables on the first pass without retry, strictly adhering to the `<scratchpad>` budget.
+   - **Test A (Precision Guard):** ✅ **PASS**: Flawlessly substituted `decimal.Decimal` across the limiter and test fixtures; verified by the hidden execution oracle and an automated pytest run (1 passed in 0.00s).
+   - **Test B (Dependency Consistency):** ✅ **PASS**: Successfully cascaded `(tenant_id, user_id, amount)` signature across `core/limiter.py`, `storage/redis.py`, `middleware/http.py`, and `tests/test_integration.py`.
+   - **Test C (Named Deliverables & Scratchpad):** ✅ **PASS**: Emitted both required `merge_sort` (iterative) and `fib` deliverables on the first pass without retry, strictly adhering to the `<scratchpad>` budget.
 3. **Flawless Two-Model Pipeline Handoff:**
    - In router mode, GLM-4.7 Flash acts as a high-velocity planner: completing the architectural spec in **14.19 s** (compared to 1,366 s for Qwen 3.8 Flash).
    - Swapping to the Tier-1 `qwen36-coder` worker took **10.917 s**, and the worker executed in **11.295 s** (well within the 15.0 s SLA), achieving an overall **HEALTHY** pipeline score.
@@ -32,11 +32,11 @@ This report delivers the comprehensive benchmarking and architecture evaluation 
 
 | Component | Specification |
 |---|---|
-| **Host System** | **Workstation** — AMD Ryzen 7 9700X (8C/16T, 1 CCD, 32 MiB L3 cache, DDR5-6000 32 GB) |
+| **Host System** | **Workstation**: AMD Ryzen 7 9700X (8C/16T, 1 CCD, 32 MiB L3 cache, DDR5-6000 32 GB) |
 | **GPU Accelerator** | NVIDIA GeForce RTX 3060 12GB GDDR6 (Driver 615.78.08, CUDA 13.4, headless display on Ryzen iGPU) |
 | **Storage Subsystem** | Samsung 990 Pro NVMe (Btrfs, mount option `compress=zstd:3`) |
 | **Engine Binary** | Custom CUDA `llama-server` at `experiments/llama.cpp-qwen4exp/build/bin/llama-server` (commit `4d756bc+`) |
-| **Preset Configuration** | `[glm47-reap]` — `load-mode = mlock`, `cpu-moe = true`, `ctx-size = 131072`, `parallel = 2`, `kv-unified = true`, `cache-type-k/v = q8_0`, `batch-size = 2048`, `threads = 7` |
+| **Preset Configuration** | `[glm47-reap]`: `load-mode = mlock`, `cpu-moe = true`, `ctx-size = 131072`, `parallel = 2`, `kv-unified = true`, `cache-type-k/v = q8_0`, `batch-size = 2048`, `threads = 7` |
 | **Model GGUF** | `experiments/models/GLM-4.7-Flash-REAP-23B-A3B-Q4_K_M.gguf` (14.0 GB / 13.14 GiB) |
 | **Architecture** | `deepseek2` (MLA: 47 blocks, `kv_lora_rank` 512, `rope` 64, REAP-pruned 23B total / ~3B active MoE) |
 
@@ -59,7 +59,7 @@ Measurements gathered via `scripts/run_module1_telemetry.py` using calibrated to
 
 ### Telemetry Observations
 - **Sub-2s TTFT at 2k:** The 1.367 s TTFT ensures near-instantaneous agent responsiveness, an order of magnitude improvement over earlier frontier candidates.
-- **Sustained DDR5 MoE Decode Rate:** Between 2k and 8k, decode remains remarkably flat at **31.7 – 35.5 t/s**. This confirms that the active expert routing (~3B parameters) streams from DDR5-6000 memory cleanly without cache or bus choking.
+- **Sustained DDR5 MoE Decode Rate:** Between 2k and 8k, decode remains remarkably flat at **31.7 - 35.5 t/s**. This confirms that the active expert routing (~3B parameters) streams from DDR5-6000 memory cleanly without cache or bus choking.
 - **VRAM Stability:** Memory allocation on the RTX 3060 stayed locked at **6,195 MB** throughout all runs, leaving approximately **6 GB of VRAM headroom** on the 12GB card.
 - **Host RAM Utilization:** Peak host memory was **19.57 GB**, well below the host's 32 GB physical limit. The memory lock (`mlock`) succeeded without page evictions.
 

@@ -1,4 +1,4 @@
-# Comprehensive 4-Stone Benchmark Report: 3-Run Statistical Evaluation — HISTORICAL
+# Comprehensive 4-Stone Benchmark Report: 3-Run Statistical Evaluation. HISTORICAL
 
 > **Historical.** Preserved for reference only. Linked run artifacts, active qualifications, or unpublished companion files from the original campaign may be absent from this checkout; broken relative targets were delinked or redirected to the Phase 0 archive. This report does **not** claim a current evidence index.
 

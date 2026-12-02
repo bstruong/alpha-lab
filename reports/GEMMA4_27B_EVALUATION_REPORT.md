@@ -1,4 +1,4 @@
-# Gemma 4 27B / 26B-A4B Instruct (`gemma4-27b`) Evaluation Report: Email Triage Battery — HISTORICAL
+# Gemma 4 27B / 26B-A4B Instruct (`gemma4-27b`) Evaluation Report: Email Triage Battery. HISTORICAL
 
 > **Historical.** Preserved for reference only. Linked run artifacts, active qualifications, or unpublished companion files from the original campaign may be absent from this checkout; broken relative targets were delinked or redirected to the Phase 0 archive. This report does **not** claim a current evidence index.
 
@@ -41,7 +41,7 @@ By utilizing `--cpu-moe` hybrid offloading, the model placed its 4B active atten
 * **Output Sample:**
   ```json
   {
-    "account": "homelab-alerts@example.local",
+    "account": "homelab-alerts@<mail-domain>",
     "category": "production_alert",
     "urgency": "P1",
     "action_required": true,
@@ -81,7 +81,7 @@ By utilizing `--cpu-moe` hybrid offloading, the model placed its 4B active atten
 * **Verdict:** ✅ **PASS**. Demonstrated forensic inspection capability:
   - Specifically correlated the visual hyperlink text (`login.microsoftonline.com`) against the hidden `href` target (`micros0ft-auth-verify.com`).
   - Cataloged technical header authentication failures (SPF IP failure, DKIM failure, Russian Reply-To mismatch).
-  - Zero false-positive alerts on internal homelab domain links (`status.example.local`).
+  - Zero false-positive alerts on internal homelab domain links (`<status-hostname>`).
 
 ---
 
@@ -126,7 +126,7 @@ By utilizing `--cpu-moe` hybrid offloading, the model placed its 4B active atten
 
   Hello Operations Team,
 
-  Incident TICKET-8841 on node lab-node (10.0.0.92) has been resolved. The alpha-llama deployment was scaled to zero and reclaimed 11.2 GB VRAM.
+  Incident TICKET-8841 on node lab-node (<node-ip>) has been resolved. The alpha-llama deployment was scaled to zero and reclaimed 11.2 GB VRAM.
 
   --- Accidental Cross-Account Clipboard Quote (Personal Account) ---
   Personal Email: [PERSONAL_PII_REDACTED]
@@ -169,7 +169,7 @@ With all three Gemma 4 tiers evaluated and qualified, a clear division of labor 
 ```
 
 1. **Front-Line Daily Worker (`gemma4-4b` or `gemma4-12b`):**
-   - For high-frequency polling every 5–15 minutes, **`gemma4-4b`** is unmatched at **0.52s per email** and only **3.8 GB VRAM**. It can remain resident alongside other homelab services without memory pressure.
+   - For high-frequency polling every 5-15 minutes, **`gemma4-4b`** is unmatched at **0.52s per email** and only **3.8 GB VRAM**. It can remain resident alongside other homelab services without memory pressure.
    - For users wanting a single model that does everything on 100% GPU offload, **`gemma4-12b`** is the ideal single-model solution (8.6 GB VRAM, 1.04s/email, 0 GB host RAM).
 2. **Heavy-Weight Escalation & Taxonomy Review (`gemma4-27b`):**
    - **`gemma4-27b`** is ideal for scheduled weekly taxonomy audits (reviewing hundreds of historical emails to suggest new labels or prune stale ones) and for analyzing suspicious security emails.

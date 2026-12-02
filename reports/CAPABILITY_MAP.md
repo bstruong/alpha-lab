@@ -1,4 +1,4 @@
-# Capability map (v2) — HISTORICAL
+# Capability map (v2). HISTORICAL
 
 > **Historical (Phase 0).** This document is not an active capability or
 > delegation view. Pre-simplification shipping qualifications were moved to
@@ -10,7 +10,7 @@
 > and monitor; they do not host graded runners). Do not enable **Unattended**
 > until Phase 7.
 
-Supersedes the blended Pass@1 scorecards in `HOMELAB_MODEL_EVALUATION_REPORT.md` for *procedure documentation only* — not for shipping decisions while disabled.
+Supersedes the blended Pass@1 scorecards in `HOMELAB_MODEL_EVALUATION_REPORT.md` for *procedure documentation only*: not for shipping decisions while disabled.
 
 ## Status
 
@@ -48,7 +48,7 @@ example `scripts/alpha_watchtower_kick.sh`) and pull sanitized artifacts.
 Do **not** host graded runners locally.
 
 ```bash
-# Launch client — kick the homelab campaign Job (does not run graders here).
+# Launch client: kick the homelab campaign Job (does not run graders here).
 # After the Job finishes, pull sanitized reports/qualifications into alpha-lab.
 # Regenerating an active evidence index / capability map is deferred to Phase 7.
 ```
@@ -60,4 +60,4 @@ No active qualified rows. All roles: **Review required**._
 
 | Model | Role | Max rung | Ceiling | Credit | Pass@1 | Qualified | Top failures |
 |---|---|---|---|---|---|---|---|
-| — | — | — | — | — | — | none (Review required) | — |
+| - |: | - |: | - |: | none (Review required) | - |

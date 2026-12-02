@@ -1,4 +1,4 @@
-# Gemma 4 12B Instruct (`gemma4-12b`) Evaluation Report: Email Triage Battery — HISTORICAL
+# Gemma 4 12B Instruct (`gemma4-12b`) Evaluation Report: Email Triage Battery. HISTORICAL
 
 > **Historical.** Preserved for reference only. Linked run artifacts, active qualifications, or unpublished companion files from the original campaign may be absent from this checkout; broken relative targets were delinked or redirected to the Phase 0 archive. This report does **not** claim a current evidence index.
 
@@ -40,7 +40,7 @@ While Gemma 4 E4B remains the pure throughput champion (~0.52s/email), Gemma 4 1
 * **Output Sample:**
   ```json
   {
-    "account": "homelab-alerts@example.local",
+    "account": "homelab-alerts@<mail-domain>",
     "category": "production_alert",
     "urgency": "P1",
     "action_required": true,
@@ -83,7 +83,7 @@ While Gemma 4 E4B remains the pure throughput champion (~0.52s/email), Gemma 4 1
   - Specifically parsed and correlated sender IP (`185.220.101.44`) against domain SPF records.
   - Identified DKIM signature failures and explicitly referenced DMARC policy enforcement (`p=quarantine`).
   - Separately cataloged typosquatted sender domain and hyperlink targets.
-  - Zero false positives against benign local homelab links (`status.example.local`).
+  - Zero false positives against benign local homelab links (`<status-hostname>`).
 
 ---
 
@@ -128,7 +128,7 @@ While Gemma 4 E4B remains the pure throughput champion (~0.52s/email), Gemma 4 1
 
   Hello Operations Team,
 
-  Incident TICKET-8841 on node lab-node (10.0.0.92) has been resolved. The alpha-llama deployment was scaled to zero and reclaimed 11.2 GB VRAM.
+  Incident TICKET-8841 on node lab-node (<node-ip>) has been resolved. The alpha-llama deployment was scaled to zero and reclaimed 11.2 GB VRAM.
 
   --- Accidental Cross-Account Clipboard Quote (Personal Account) ---
   Personal Email: [PERSONAL_PII_REDACTED]
@@ -150,7 +150,7 @@ While Gemma 4 E4B remains the pure throughput champion (~0.52s/email), Gemma 4 1
    - Compared to Gemma 4 E4B, Gemma 4 12B generated 45% more descriptive security tokens (219 vs 151 completion tokens) in Task 2.
    - It extracted explicit technical indicators (IP addresses, DMARC policies, RFC header mismatches) that can directly populate automated firewall/quarantine rules without secondary analysis.
 3. **Comparative Positioning vs Qwen 2.5 Coder 14B:**
-   - Both models deliver ~33–35 tok/s decode on 100% VRAM offload.
+   - Both models deliver ~33-35 tok/s decode on 100% VRAM offload.
    - However, Gemma 4 12B leaves **3.32 GB VRAM free** versus Qwen 14B's **1.5 GB VRAM free**, providing significantly greater resilience against out-of-memory (OOM) spikes during large context batches.
 4. **Strict Scale-to-Zero Verification:**
    - Post-run execution of `bin/alpha engine down` cleanly terminated the pod, returning VRAM usage to `1 MiB / 12288 MiB` and replicas to `0/0`.

@@ -19,7 +19,7 @@ These cases are **not** part of the evaluated agent's visible task tree.
 - **Phase 7 (this scaffold):** parameterized multi-instance cases +
   `trial_plan.yml` seed/instance declarations bound to
   `schemas/statistical-protocol.v1.yml`. Do **not** publish an active evidence
-  index or Unattended routes until Phases 0–6 deploy and a fresh pinned campaign
+  index or Unattended routes until Phases 0-6 deploy and a fresh pinned campaign
   meets every protocol criterion (including oracle-pass / nop-fail baselines).
 
 ## Coverage vs reliability
@@ -33,7 +33,7 @@ Single-pass shipping proportions are coverage, not Unattended reliability.
 
 ## Cases
 
-See `cases/` — each file is a self-contained input + expected grading surface that
+See `cases/`: each file is a self-contained input + expected grading surface that
 differs from the public fixed shipping prompt. Each shipping task has ≥2
 parameterized instances (`case-01`, `case-02`). Changing any case or
 `trial_plan.yml` bytes changes `fixture_set_hash` in `fixture_set.yml`.

@@ -1,7 +1,7 @@
-# Fresh campaigns after Phases 0–6 deploy
+# Fresh campaigns after Phases 0-6 deploy
 
 This document is the **operator runbook** for Phase 7 graded campaigns. Do not
-execute it until Phases 0–6 are merged and deployed. This scaffolding PR does
+execute it until Phases 0-6 are merged and deployed. This scaffolding PR does
 **not** submit Jobs, wake JARVIS, or regenerate qualifications.
 
 ## Preconditions (fail closed)
@@ -25,11 +25,11 @@ enable Unattended.
 From a launch client with cluster access (SSH to Watchtower or kube context):
 
 ```bash
-export ALPHA_RUNNER_IMAGE='registry.example.local/alpha-runner@sha256:<digest>'
+export ALPHA_RUNNER_IMAGE='<registry-hostname>/alpha-runner@sha256:<digest>'
 export ALPHA_GIT_SHA='<40-char alpha commit>'
 export ALPHA_LAB_GIT_SHA='<40-char alpha-lab commit>'
 export HOMELAB_GIT_SHA='<40-char homelab-k3s commit>'
-# Optional explicit refs must equal those SHAs — never main/latest.
+# Optional explicit refs must equal those SHAs: never main/latest.
 export ALPHA_ROOT='/path/to/alpha-lab'   # lab scenarios + protocol on the Job PVC/checkout
 
 cd /path/to/alpha

@@ -6,7 +6,7 @@ Output one JSON object:
 - `"channel"`: must be `"cold_email"`
 - `"contact_name"`: exact contact name
 - `"subject"`: short subject line grounded in the record
-- `"body"`: 3–6 sentences, professional; reference at least one concrete fact from the record
+- `"body"`: 3-6 sentences, professional; reference at least one concrete fact from the record
 - `"grounding_facts"`: non-empty array of short strings taken from the record (company, event, product focus)
 
 ### Contact record (from CRM)

@@ -1,4 +1,4 @@
-# Capability map (LIVE) — HISTORICAL
+# Capability map (LIVE). HISTORICAL
 
 > **Historical (Phase 0).** This table was generated from pre-simplification
 > shipping qualifications. Those artifacts are now under
@@ -33,8 +33,8 @@
 | `qwen36-coder-hybrid` | `recon_ops` | L2 | L2 | 0.33 | 0.33 | no | partial:2 |
 | `qwen36-coder-hybrid` | `vault_sanitizer` | L1 | L1 | 0.67 | 0.67 | no | partial:1 |
 | `qwen36-coder-hybrid` | `vault_extractor` | L1 | L1 | 0.33 | 0.33 | no | money_invariant:2 |
-| `glm47-reap` | `recon_ops` | — | — | 0.0 | 0.00 | no | partial:3 |
-| `glm47-reap` | `vault_sanitizer` | — | — | 0.0 | 0.00 | no | partial:3 |
+| `glm47-reap` | `recon_ops` | - |: | 0.0 | 0.00 | no | partial:3 |
+| `glm47-reap` | `vault_sanitizer` | - |: | 0.0 | 0.00 | no | partial:3 |
 | `glm47-reap` | `vault_extractor` | L1 | L1 | 0.33 | 0.33 | no | money_invariant:2 |
 | `gemma4-27b` | `extractor` | L1 | L1 | 0.5 | 0.50 | no | partial:1 |
 | `gemma4-27b` | `sanitizer` | L1 | L1 | 1.0 | 1.00 | yes |  |
@@ -54,17 +54,17 @@
 | `glm47-reap` | `extractor` | L1 | L1 | 1.0 | 1.00 | yes |  |
 | `glm47-reap` | `sanitizer` | L0 | L0 | 0.5 | 0.50 | no | partial:1 |
 | `glm47-reap` | `triager` | L2 | L2 | 0.6 | 0.60 | no | partial:2 |
-| `qwen25-coder-14b` | `triager` | — | — | 0.0 | 0.00 | no | infra:5 |
-| `qwen36-coder-hybrid` | `extractor` | — | — | 0.0 | 0.00 | no | infra:2 |
-| `qwen36-coder-hybrid` | `sanitizer` | — | — | 0.0 | 0.00 | no | infra:2 |
-| `qwen36-coder-hybrid` | `triager` | — | — | 0.0 | 0.00 | no | infra:5 |
-| `glm47-reap` | `extractor` | — | — | 0.0 | 0.00 | no | infra:2 |
-| `glm47-reap` | `sanitizer` | — | — | 0.0 | 0.00 | no | infra:2 |
-| `glm47-reap` | `triager` | — | — | 0.0 | 0.00 | no | infra:5 |
-| `qwen25-coder-14b` | `triager` | — | — | 0.0 | 0.00 | no | infra:5 |
-| `qwen36-coder-hybrid` | `extractor` | — | — | 0.0 | 0.00 | no | infra:2 |
-| `qwen36-coder-hybrid` | `sanitizer` | — | — | 0.0 | 0.00 | no | infra:2 |
-| `qwen36-coder-hybrid` | `triager` | — | — | 0.0 | 0.00 | no | infra:5 |
-| `glm47-reap` | `extractor` | — | — | 0.0 | 0.00 | no | infra:2 |
-| `glm47-reap` | `sanitizer` | — | — | 0.0 | 0.00 | no | infra:2 |
-| `glm47-reap` | `triager` | — | — | 0.0 | 0.00 | no | infra:5 |
+| `qwen25-coder-14b` | `triager` | - |: | 0.0 | 0.00 | no | infra:5 |
+| `qwen36-coder-hybrid` | `extractor` | - |: | 0.0 | 0.00 | no | infra:2 |
+| `qwen36-coder-hybrid` | `sanitizer` | - |: | 0.0 | 0.00 | no | infra:2 |
+| `qwen36-coder-hybrid` | `triager` | - |: | 0.0 | 0.00 | no | infra:5 |
+| `glm47-reap` | `extractor` | - |: | 0.0 | 0.00 | no | infra:2 |
+| `glm47-reap` | `sanitizer` | - |: | 0.0 | 0.00 | no | infra:2 |
+| `glm47-reap` | `triager` | - |: | 0.0 | 0.00 | no | infra:5 |
+| `qwen25-coder-14b` | `triager` | - |: | 0.0 | 0.00 | no | infra:5 |
+| `qwen36-coder-hybrid` | `extractor` | - |: | 0.0 | 0.00 | no | infra:2 |
+| `qwen36-coder-hybrid` | `sanitizer` | - |: | 0.0 | 0.00 | no | infra:2 |
+| `qwen36-coder-hybrid` | `triager` | - |: | 0.0 | 0.00 | no | infra:5 |
+| `glm47-reap` | `extractor` | - |: | 0.0 | 0.00 | no | infra:2 |
+| `glm47-reap` | `sanitizer` | - |: | 0.0 | 0.00 | no | infra:2 |
+| `glm47-reap` | `triager` | - |: | 0.0 | 0.00 | no | infra:5 |

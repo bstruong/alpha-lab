@@ -1,7 +1,7 @@
 # Frontier Model Evaluation Scorecard
 **Date:** 2026-10-11 02:55:55 UTC
 **Hardware Target:** Workstation (AMD Ryzen 7 9700X, RTX 3060 12GB, 32GB RAM, Samsung 990 Pro NVMe)
-**Harness:** v3+ — independent modules; temp 0 / seed 12345 / no prompt cache; slot erase; oracles A/B; soft Test C; primary telemetry 2k/8k; Test C named deliverables+retry; planner token cap
+**Harness:** v3+: independent modules; temp 0 / seed 12345 / no prompt cache; slot erase; oracles A/B; soft Test C; primary telemetry 2k/8k; Test C named deliverables+retry; planner token cap
 **Modules last updated:** telemetry=2026-10-11T02:53:28.431417+00:00 · spec_traps=2026-10-11T02:55:55.847652+00:00 · pipeline=2026-10-10T18:17:23.472800+00:00
 
 ## 1. Hardware Throughput Matrix

@@ -13,11 +13,11 @@
 
 This evaluation addressed the two most critical operational questions for deploying local AI agents on a **32 GB homelab host**:
 1. **Benchmark A (Memory Contention & Swap Thrashing):** How do the models perform when background Docker containers consume 4.0 GB and 6.0 GB of pinned dirty host memory?
-2. **Benchmark B (Multi-Turn Prefix Cache Profiler):** How do the models perform across a realistic 10-turn progressive coding agent session (Turn 1 Cold TTFT vs. Turns 2–10 Warm TTFT)?
+2. **Benchmark B (Multi-Turn Prefix Cache Profiler):** How do the models perform across a realistic 10-turn progressive coding agent session (Turn 1 Cold TTFT vs. Turns 2-10 Warm TTFT)?
 
 ### Key Discoveries
 * **`glm47-reap` is Impervious to Memory Contention:** Even under a 6.0 GB simulated container load, GLM sustained full throughput (37.2 t/s at 2k, 33.6 t/s at 8k) with **0 MB swap spillage** and over **5.7 GB of free host RAM remaining**.
-* **`qwen36-coder-hybrid` Breakthrough:** By offloading 8 expert layers to the RTX 3060 (using 10.7 GB VRAM), host RAM usage was kept to **23.2 GB**. Under 6.0 GB of background container pressure, Linux pushed ~1 GB of idle desktop pages to swap, but **`mlock` protected the model weights—decode throughput did not degrade**, sustaining **49.2 – 51.0 tok/s**.
+* **`qwen36-coder-hybrid` Breakthrough:** By offloading 8 expert layers to the RTX 3060 (using 10.7 GB VRAM), host RAM usage was kept to **23.2 GB**. Under 6.0 GB of background container pressure, Linux pushed ~1 GB of idle desktop pages to swap, but **`mlock` protected the model weights: decode throughput did not degrade**, sustaining **49.2 - 51.0 tok/s**.
 * **Prefix Caching Works on Both:**
   - **GLM-4.7 Flash (MLA KV Shifting):** Achieved an average Warm TTFT of **~208 ms** (down from 584 ms cold) with a 98.6% cache hit ratio at Turn 10.
   - **Qwen 3.6 Hybrid (Recurrent State Checkpoints):** Achieved an average Warm TTFT of **~316 ms** with a 98.1% cache hit ratio, but completed turns faster (**4.28 s vs. 6.19 s**) due to its **50.5 tok/s** decode generation speed.
@@ -66,8 +66,8 @@ This evaluation addressed the two most critical operational questions for deploy
 | Metric | **GLM-4.7 Flash REAP** | **Qwen 3.6 Coder Hybrid** | Architectural Advantage |
 |:---|:---:|:---:|:---|
 | **Cold TTFT (Turn 1)** | **0.584 s** | 0.701 s | GLM's MLA prefill is slightly faster on small prompts. |
-| **Avg Warm TTFT (Turns 2–10)** | **0.208 s (~200 ms)** | 0.316 s (~315 ms) | **GLM is ~34% faster on prompt evaluation** due to low-rank latent KV shifting. |
-| **Sustained Decode Speed** | 34.2 – 36.2 tok/s | **48.8 – 51.0 tok/s** | **Qwen is ~41% faster on code generation**. |
+| **Avg Warm TTFT (Turns 2-10)** | **0.208 s (~200 ms)** | 0.316 s (~315 ms) | **GLM is ~34% faster on prompt evaluation** due to low-rank latent KV shifting. |
+| **Sustained Decode Speed** | 34.2 - 36.2 tok/s | **48.8 - 51.0 tok/s** | **Qwen is ~41% faster on code generation**. |
 | **Turn 10 Total Wall Clock** | 6.19 s | **4.28 s** | **Qwen finishes turns 31% faster** despite the slightly longer TTFT. |
 
 ---
@@ -78,10 +78,10 @@ For your 32 GB homelab node:
 
 1. **Deploy `[qwen36-coder-hybrid]` as the Primary Daily Driver:**
    - Setting `n-cpu-moe = 32` is the golden configuration for a 12 GB GPU + 32 GB RAM setup.
-   - It cuts host RAM down to **23.2 GB**, comfortably coexisting with a 4–6 GB Docker stack.
+   - It cuts host RAM down to **23.2 GB**, comfortably coexisting with a 4-6 GB Docker stack.
    - It delivers **50+ tok/s decode generation** and sub-350ms warm agent turns.
 2. **Deploy `[glm47-reap]` if Container Workload Exceeds 6 GB:**
-   - If your homelab runs heavy services (Nextcloud, Plex, Ollama, Elasticsearch, GitLab) pushing container RAM to 8–10 GB, switch to `[glm47-reap]`.
+   - If your homelab runs heavy services (Nextcloud, Plex, Ollama, Elasticsearch, GitLab) pushing container RAM to 8-10 GB, switch to `[glm47-reap]`.
    - At only **19.6 GB host RAM**, it guarantees zero swap pressure under any workload while maintaining 35 tok/s.
 3. **Never Deploy Baseline `[qwen36-coder]` on a Shared 32GB Box:**
    - Standard 100% CPU MoE consumes 27.0 GB of RAM, leaving almost no margin for the host OS.

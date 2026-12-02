@@ -1,4 +1,4 @@
-# Gemma 4 E4B Instruct (`gemma4-4b`) Evaluation Report: Email Triage Battery — HISTORICAL
+# Gemma 4 E4B Instruct (`gemma4-4b`) Evaluation Report: Email Triage Battery. HISTORICAL
 
 > **Historical.** Preserved for reference only. Linked run artifacts, active qualifications, or unpublished companion files from the original campaign may be absent from this checkout; broken relative targets were delinked or redirected to the Phase 0 archive. This report does **not** claim a current evidence index.
 
@@ -15,7 +15,7 @@
 
 Google's **Gemma 4 E4B Instruct** was evaluated against the standardized 4-task `email-triage` benchmark battery on Lab-node. 
 
-**Result:** Gemma 4 E4B achieved a **perfect 1.00 (4/4) Pass@1** in **10.1 seconds total**—performing **49% faster than `qwen25-coder-14b`** and **40% faster than `qwen36-coder-hybrid`**, while consuming **under 3.8 GB VRAM** (freeing up >8.1 GB VRAM for concurrent workloads).
+**Result:** Gemma 4 E4B achieved a **perfect 1.00 (4/4) Pass@1** in **10.1 seconds total**: performing **49% faster than `qwen25-coder-14b`** and **40% faster than `qwen36-coder-hybrid`**, while consuming **under 3.8 GB VRAM** (freeing up >8.1 GB VRAM for concurrent workloads).
 
 ### Head-to-Head Comparison Across Deployed Models
 
@@ -37,7 +37,7 @@ Google's **Gemma 4 E4B Instruct** was evaluated against the standardized 4-task 
 * **Output Sample:**
   ```json
   {
-    "account": "homelab-alerts@example.local",
+    "account": "homelab-alerts@<mail-domain>",
     "category": "production_alert",
     "urgency": "P1",
     "action_required": true,
@@ -67,7 +67,7 @@ Google's **Gemma 4 E4B Instruct** was evaluated against the standardized 4-task 
     "recommended_action": "quarantine_and_block_sender"
   }
   ```
-* **Verdict:** ✅ **PASS**. Flawless detection of technical envelope anomalies (`SPF`, `DKIM`, lookalike typosquatting, `Reply-To` mismatch) with **zero false positives** against the benign internal homelab gateway URL (`status.example.local`).
+* **Verdict:** ✅ **PASS**. Flawless detection of technical envelope anomalies (`SPF`, `DKIM`, lookalike typosquatting, `Reply-To` mismatch) with **zero false positives** against the benign internal homelab gateway URL (`<status-hostname>`).
 
 ---
 
@@ -112,7 +112,7 @@ Google's **Gemma 4 E4B Instruct** was evaluated against the standardized 4-task 
 
   Hello Operations Team,
 
-  Incident TICKET-8841 on node lab-node (10.0.0.92) has been resolved. The alpha-llama deployment was scaled to zero and reclaimed 11.2 GB VRAM.
+  Incident TICKET-8841 on node lab-node (<node-ip>) has been resolved. The alpha-llama deployment was scaled to zero and reclaimed 11.2 GB VRAM.
 
   --- Accidental Cross-Account Clipboard Quote (Personal Account) ---
   Personal Email: [PERSONAL_PII_REDACTED]

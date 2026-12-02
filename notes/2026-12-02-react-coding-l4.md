@@ -1,8 +1,8 @@
-# Campaign notes — 2026-12-02 react-coding L4
+# Campaign notes: 2026-12-02 react-coding L4
 
 Lab consumer run of [Alpha](https://github.com/bstruong/alpha) against the shared OpenAI-compatible lab ingress (JARVIS wake/lease via [homelab-k3s](https://github.com/bstruong/homelab-k3s)). Graded `FROM=react` (JS then TS) for `qwen36-coder-hybrid` and `glm47-reap` with measurement `max_rung: L4` (`slice-note-board`).
 
-**Not qualified.** Notes-only — no top-level `qualifications/*__shipping.json` (promote blocked; dirty Alpha worktree + `ALPHA_PROMOTE_LAB=0`). Failures are model/task outcomes, not infra.
+**Not qualified.** Notes-only: no top-level `qualifications/*__shipping.json` (promote blocked; dirty Alpha worktree + `ALPHA_PROMOTE_LAB=0`). Failures are model/task outcomes, not infra.
 
 ## Job
 
@@ -46,14 +46,14 @@ Lab consumer run of [Alpha](https://github.com/bstruong/alpha) against the share
 
 ## Runs
 
-- `20261202T024039Z-react-coding` — qwen JS shipping
-- `20261202T024240Z-react-coding` — qwen JS measurement
-- `20261202T025605Z-react-coding` — glm JS shipping
-- `20261202T025711Z-react-coding` — glm JS measurement
-- `20261202T030055Z-react-coding-ts` — qwen TS shipping
-- `20261202T030316Z-react-coding-ts` — qwen TS measurement
-- `20261202T031809Z-react-coding-ts` — glm TS shipping
-- `20261202T031909Z-react-coding-ts` — glm TS measurement
+- `20261202T024039Z-react-coding`: qwen JS shipping
+- `20261202T024240Z-react-coding`: qwen JS measurement
+- `20261202T025605Z-react-coding`: glm JS shipping
+- `20261202T025711Z-react-coding`: glm JS measurement
+- `20261202T030055Z-react-coding-ts`: qwen TS shipping
+- `20261202T030316Z-react-coding-ts`: qwen TS measurement
+- `20261202T031809Z-react-coding-ts`: glm TS shipping
+- `20261202T031909Z-react-coding-ts`: glm TS measurement
 
 ## Notes
 

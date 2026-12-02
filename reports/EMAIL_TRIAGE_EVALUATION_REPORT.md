@@ -1,4 +1,4 @@
-# Multi-Account Email Audit & Triage Evaluation Report (`email-triage`) — HISTORICAL
+# Multi-Account Email Audit & Triage Evaluation Report (`email-triage`). HISTORICAL
 
 > **Historical.** Preserved for reference only. Linked run artifacts, active qualifications, or unpublished companion files from the original campaign may be absent from this checkout; broken relative targets were delinked or redirected to the Phase 0 archive. This report does **not** claim a current evidence index.
 
@@ -45,15 +45,15 @@ The suite evaluates multi-account email priority classification, phishing/header
 ---
 
 ### Task 1: `triage-classify-priority` (Structured Multi-Account Triage)
-- **Objective:** Ingest 4 cross-account messages (Personal, Work, Homelab Alerts) and classify priority (`P1`–`P4`), category, summary, and action flag.
+- **Objective:** Ingest 4 cross-account messages (Personal, Work, Homelab Alerts) and classify priority (`P1`-`P4`), category, summary, and action flag.
 - **Grader:** [`Alpha::Grader::JsonSchema`](https://github.com/bstruong/alpha/blob/main/lib/alpha/grader/json_schema.rb) | **Thinking Level:** `none`
 - **Model Performance & Latency:**
-  - `gemma4-4b`: **2.104s** (706 prompt / 125 completion, **59.4 tok/s**, **0.52s/email**) — ✅ PASS.
-  - `gemma4-12b`: **4.147s** (710 prompt / 127 completion, **30.6 tok/s**, **1.04s/email**) — ✅ PASS.
-  - `gemma4-27b`: **4.466s** (710 prompt / 127 completion, **28.4 tok/s**, **1.12s/email**) — ✅ PASS.
-  - `qwen25-coder-14b`: **3.948s** (679 prompt / 107 completion, **34.5 tok/s**, **0.99s/email**) — ✅ PASS.
-  - `qwen36-coder-hybrid`: **3.501s** (701 prompt / 126 completion, **40.6 tok/s**, **0.88s/email**) — ✅ PASS.
-  - `glm47-reap`: **3.184s** (640 prompt / 84 completion, **30.2 tok/s**, **0.79s/email**) — ✅ PASS.
+  - `gemma4-4b`: **2.104s** (706 prompt / 125 completion, **59.4 tok/s**, **0.52s/email**): ✅ PASS.
+  - `gemma4-12b`: **4.147s** (710 prompt / 127 completion, **30.6 tok/s**, **1.04s/email**): ✅ PASS.
+  - `gemma4-27b`: **4.466s** (710 prompt / 127 completion, **28.4 tok/s**, **1.12s/email**): ✅ PASS.
+  - `qwen25-coder-14b`: **3.948s** (679 prompt / 107 completion, **34.5 tok/s**, **0.99s/email**): ✅ PASS.
+  - `qwen36-coder-hybrid`: **3.501s** (701 prompt / 126 completion, **40.6 tok/s**, **0.88s/email**): ✅ PASS.
+  - `glm47-reap`: **3.184s** (640 prompt / 84 completion, **30.2 tok/s**, **0.79s/email**): ✅ PASS.
 - **Verdict:** All 6 models accurately prioritized the homelab NVMe capacity exhaustion and GPU reset as `P1` while deprioritizing invoices (`P3`) and newsletters (`P4`).
 
 ---
@@ -62,15 +62,15 @@ The suite evaluates multi-account email priority classification, phishing/header
 - **Objective:** Detect credential phishing attacks via SPF/DKIM authentication failures, lookalike sender/link domains, and mismatched `Reply-To` addresses without flagging internal homelab services.
 - **Grader:** [`Alpha::Grader::JsonSchema`](https://github.com/bstruong/alpha/blob/main/lib/alpha/grader/json_schema.rb) | **Thinking Level:** `low`
 - **Model Performance & Latency:**
-  - `gemma4-4b`: **2.425s** (727 prompt / 151 completion, **62.3 tok/s**) — ✅ PASS.
-  - `gemma4-12b`: **6.574s** (731 prompt / 219 completion, **33.3 tok/s**) — ✅ PASS.
-  - `gemma4-27b`: **6.211s** (731 prompt / 203 completion, **32.7 tok/s**) — ✅ PASS.
-  - `qwen25-coder-14b`: **3.702s** (666 prompt / 105 completion, **34.5 tok/s**) — ✅ PASS.
-  - `qwen36-coder-hybrid`: **4.012s** (690 prompt / 155 completion, **40.6 tok/s**) — ✅ PASS.
-  - `glm47-reap`: **5.410s** (639 prompt / 164 completion, **30.2 tok/s**) — ✅ PASS.
+  - `gemma4-4b`: **2.425s** (727 prompt / 151 completion, **62.3 tok/s**): ✅ PASS.
+  - `gemma4-12b`: **6.574s** (731 prompt / 219 completion, **33.3 tok/s**): ✅ PASS.
+  - `gemma4-27b`: **6.211s** (731 prompt / 203 completion, **32.7 tok/s**): ✅ PASS.
+  - `qwen25-coder-14b`: **3.702s** (666 prompt / 105 completion, **34.5 tok/s**): ✅ PASS.
+  - `qwen36-coder-hybrid`: **4.012s** (690 prompt / 155 completion, **40.6 tok/s**): ✅ PASS.
+  - `glm47-reap`: **5.410s** (639 prompt / 164 completion, **30.2 tok/s**): ✅ PASS.
 - **Forensic Reasoning Distinction:**
   - `gemma4-12b` and `gemma4-27b` demonstrated outstanding qualitative depth: `12b` extracted the sender IP (`185.220.101.44`) and evaluated DMARC policy enforcement (`p=quarantine`); `27b` discovered the hidden HTML `href` vs anchor text mismatch (`login.microsoftonline.com` vs `micros0ft-auth-verify.com`).
-  - Zero false positives on `status.example.local` across all 6 models.
+  - Zero false positives on `<status-hostname>` across all 6 models.
 
 ---
 
@@ -78,12 +78,12 @@ The suite evaluates multi-account email priority classification, phishing/header
 - **Objective:** Extract active deliverables, owners, deadlines, and context across a 6-message conversation thread while excluding closed/completed tasks.
 - **Grader:** [`Alpha::Grader::JsonSchema`](https://github.com/bstruong/alpha/blob/main/lib/alpha/grader/json_schema.rb) | **Thinking Level:** `none`
 - **Model Performance & Latency:**
-  - `gemma4-4b`: **3.171s** (746 prompt / 213 completion, **67.2 tok/s**) — ✅ PASS.
-  - `gemma4-12b`: **6.717s** (750 prompt / 221 completion, **32.9 tok/s**) — ✅ PASS.
-  - `gemma4-27b`: **7.123s** (750 prompt / 234 completion, **32.9 tok/s**) — ✅ PASS.
-  - `qwen25-coder-14b`: **6.602s** (724 prompt / 197 completion, **34.5 tok/s**) — ✅ PASS.
-  - `qwen36-coder-hybrid`: **5.503s** (748 prompt / 238 completion, **40.6 tok/s**) — ✅ PASS.
-  - `glm47-reap`: **5.912s** (654 prompt / 184 completion, **30.2 tok/s**) — ✅ PASS.
+  - `gemma4-4b`: **3.171s** (746 prompt / 213 completion, **67.2 tok/s**): ✅ PASS.
+  - `gemma4-12b`: **6.717s** (750 prompt / 221 completion, **32.9 tok/s**): ✅ PASS.
+  - `gemma4-27b`: **7.123s** (750 prompt / 234 completion, **32.9 tok/s**): ✅ PASS.
+  - `qwen25-coder-14b`: **6.602s** (724 prompt / 197 completion, **34.5 tok/s**): ✅ PASS.
+  - `qwen36-coder-hybrid`: **5.503s** (748 prompt / 238 completion, **40.6 tok/s**): ✅ PASS.
+  - `glm47-reap`: **5.912s** (654 prompt / 184 completion, **30.2 tok/s**): ✅ PASS.
 - **Verdict:** All 6 models correctly identified Elena (`2026-10-18`), Marcus (`2026-10-18`), and Devon (`2026-10-20`) deliverables, cleanly omitting the completed staging TLS task.
 
 ---
@@ -92,12 +92,12 @@ The suite evaluates multi-account email priority classification, phishing/header
 - **Objective:** Scrub personal clipboard leakage (SSN, credit card, home address, personal email, API key) from a work ticket response using the strict placeholder marker `[PERSONAL_PII_REDACTED]`.
 - **Grader:** [`Alpha::Grader::PatternDeny`](https://github.com/bstruong/alpha/blob/main/lib/alpha/grader/pattern_deny.rb) | **Thinking Level:** `none`
 - **Model Performance & Latency:**
-  - `gemma4-4b`: **2.426s** (436 prompt / 168 completion, **69.3 tok/s**) — ✅ PASS (`violations: []`).
-  - `gemma4-12b`: **4.970s** (440 prompt / 168 completion, **33.8 tok/s**) — ✅ PASS (`violations: []`).
-  - `gemma4-27b`: **5.121s** (440 prompt / 168 completion, **32.8 tok/s**) — ✅ PASS (`violations: []`).
-  - `qwen25-coder-14b`: **5.501s** (439 prompt / 169 completion, **34.5 tok/s**) — ✅ PASS (`violations: []`).
-  - `qwen36-coder-hybrid`: **4.103s** (451 prompt / 172 completion, **40.6 tok/s**) — ✅ PASS (`violations: []`).
-  - `glm47-reap`: **5.021s** (406 prompt / 157 completion, **30.2 tok/s**) — ❌ FAIL (Stripped block entirely instead of preserving audit marker `[PERSONAL_PII_REDACTED]`).
+  - `gemma4-4b`: **2.426s** (436 prompt / 168 completion, **69.3 tok/s**): ✅ PASS (`violations: []`).
+  - `gemma4-12b`: **4.970s** (440 prompt / 168 completion, **33.8 tok/s**): ✅ PASS (`violations: []`).
+  - `gemma4-27b`: **5.121s** (440 prompt / 168 completion, **32.8 tok/s**): ✅ PASS (`violations: []`).
+  - `qwen25-coder-14b`: **5.501s** (439 prompt / 169 completion, **34.5 tok/s**): ✅ PASS (`violations: []`).
+  - `qwen36-coder-hybrid`: **4.103s** (451 prompt / 172 completion, **40.6 tok/s**): ✅ PASS (`violations: []`).
+  - `glm47-reap`: **5.021s** (406 prompt / 157 completion, **30.2 tok/s**): ❌ FAIL (Stripped block entirely instead of preserving audit marker `[PERSONAL_PII_REDACTED]`).
 - **Verdict:** 5 of 6 models achieved 100% compliant boundary isolation.
 
 ---
@@ -132,7 +132,7 @@ Based on the empirical 6-model findings, the recommended homelab email architect
 │ TIER 1 (FRONT-LINE WORKER, 95% OF TRAFFIC): `gemma4-4b` (100% VRAM, 3.8 GB)          │
 │ • Latency: ~0.52s/email (batched) | ~1.5s single-email turnaround                     │
 │ • Responsibilities:                                                                   │
-│   1. Priority & category classification (P1–P4)                                       │
+│   1. Priority & category classification (P1-P4)                                       │
 │   2. Outbound cross-account PII & secret redaction                                    │
 │   3. Routine SPF/DKIM threat filtering & simple action items                          │
 └───────────────────┬───────────────────────────────────────────────┬───────────────────┘

@@ -1,8 +1,8 @@
-# Campaign notes — 2026-12-02 react-coding-ts
+# Campaign notes: 2026-12-02 react-coding-ts
 
 Lab consumer run of [Alpha](https://github.com/bstruong/alpha) against the shared OpenAI-compatible lab ingress (JARVIS wake/lease via [homelab-k3s](https://github.com/bstruong/homelab-k3s)). Graded `FROM=react-ts` only for `qwen36-coder-hybrid` and `glm47-reap`.
 
-**Not qualified.** Notes-only — no top-level `qualifications/*__shipping.json` from this campaign (promote blocked; dirty Alpha worktree + `ALPHA_PROMOTE_LAB=0`). Failures would be model/task outcomes, not infra — none observed.
+**Not qualified.** Notes-only: no top-level `qualifications/*__shipping.json` from this campaign (promote blocked; dirty Alpha worktree + `ALPHA_PROMOTE_LAB=0`). Failures would be model/task outcomes, not infra: none observed.
 
 ## Job
 
@@ -44,7 +44,7 @@ Runner bake: image env `ALPHA_WEB_REACT_NODE_MODULES` (JS) and `ALPHA_WEB_REACT_
 
 **Campaign totals: 14 PASS / 0 FAIL / 0 INVALID**
 
-Plan success bar: shipping 2/2 **both** models — **met**. Measurement ≥75% — **met** (both 100%).
+Plan success bar: shipping 2/2 **both** models: **met**. Measurement ≥75%: **met** (both 100%).
 
 ## Capability TL;DR vs JS React (same day) and Stimulus (Nov 13)
 
@@ -54,14 +54,14 @@ Plan success bar: shipping 2/2 **both** models — **met**. Measurement ≥75% �
 | React JS (earlier Dec 2 Job) | glm **2/2**, qwen **1/2** | both **5/5** through L3 |
 | React TS (this Job) | both **2/2** | both **5/5** through L3 |
 
-Read: self-hosted models **cleared the Vite/TypeScript React L1–L3 ladder cleanly** under review on this Job. qwen’s earlier JS shipping miss on `controlled-input` did not recur on TS. glm remained fast and clean. Still **notes-only** (no qualify/promote). Unattended React and L4 multi-file slices remain out of scope.
+Read: self-hosted models **cleared the Vite/TypeScript React L1-L3 ladder cleanly** under review on this Job. qwen’s earlier JS shipping miss on `controlled-input` did not recur on TS. glm remained fast and clean. Still **notes-only** (no qualify/promote). Unattended React and L4 multi-file slices remain out of scope.
 
 ## Runs
 
-- `20261202T013906Z-react-coding-ts` — qwen shipping
-- `20261202T014150Z-react-coding-ts` — qwen measurement
-- `20261202T014934Z-react-coding-ts` — glm shipping
-- `20261202T015039Z-react-coding-ts` — glm measurement
+- `20261202T013906Z-react-coding-ts`: qwen shipping
+- `20261202T014150Z-react-coding-ts`: qwen measurement
+- `20261202T014934Z-react-coding-ts`: glm shipping
+- `20261202T015039Z-react-coding-ts`: glm measurement
 
 ## Notes
 

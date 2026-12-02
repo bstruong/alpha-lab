@@ -6,7 +6,7 @@ Machine-readable source: [`schemas/statistical-protocol.v1.yml`](../schemas/stat
 This protocol is **scaffolding for Phase 7**. It predeclares how fresh held-out
 campaigns will be scored and how reports must speak. It does **not** enable
 **Unattended** routes, regenerate an active evidence index, or authorize live
-GPU campaigns before Phases 0–6 merge and deploy.
+GPU campaigns before Phases 0-6 merge and deploy.
 
 ## What is measured
 
@@ -14,7 +14,7 @@ GPU campaigns before Phases 0–6 merge and deploy.
 |---|---|---|
 | First-attempt success | `pass_at_1` | Did this independent held-out trial pass on the first attempt? |
 | Exact counts | `pass_at_1_numerator` / `pass_at_1_denominator` | Always publish N/D, never a bare percentage |
-| Invalid trials | `invalid_trials` + reasons | Infrastructure / dry / partial — **Not evaluated**, not model failure |
+| Invalid trials | `invalid_trials` + reasons | Infrastructure / dry / partial: **Not evaluated**, not model failure |
 
 Never write “100% confidence” or “100% certainty.” Write observed success within
 scope, for example:
@@ -27,8 +27,8 @@ scope, for example:
 
 These are **different** answers and must not be collapsed:
 
-1. **Task coverage** — which tasks/skills were attempted at least once.
-2. **Repeated-trial reliability** — per-task / per-skill First-attempt success
+1. **Task coverage**: which tasks/skills were attempted at least once.
+2. **Repeated-trial reliability**: per-task / per-skill First-attempt success
    across declared seeds and parameterized instances, with exact N/D and a
    Wilson score interval.
 
@@ -50,13 +50,13 @@ reliability evidence for unattended delegation.
 |---|---|---|
 | Unattended | 24 total; ≥4 per mandatory task | ≥4 distinct seeds; ≥2 distinct instances |
 | Review required | ≥1 scored valid trial | optional |
-| Not evaluated | missing / dry / infra-invalid / expired / below floors | — |
+| Not evaluated | missing / dry / infra-invalid / expired / below floors | - |
 
 ## Per-skill floors
 
 Aggregate First-attempt success cannot hide a failed lane. For **Unattended**,
 every mandatory skill must meet floor **1.0**. Missing a skill floor ⇒
-**Review required**, **Do not delegate**, or **Not evaluated** — never silent
+**Review required**, **Do not delegate**, or **Not evaluated**: never silent
 Unattended.
 
 ## Trust-band thresholds
@@ -99,5 +99,5 @@ agent prompts or sandbox mounts.
 
 Graded suites run **only** as Watchtower campaign Jobs (see
 [`fresh-campaigns-after-deploy.md`](fresh-campaigns-after-deploy.md)). Laptops
-may submit, monitor, and retrieve artifacts — never host the graded runner,
+may submit, monitor, and retrieve artifacts: never host the graded runner,
 own the Lease, or provide the heartbeat.
