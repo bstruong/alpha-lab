@@ -1,4 +1,4 @@
-# Campaign notes — 2026-11-13 capability-map-v2
+# Campaign notes: 2026-11-13 capability-map-v2
 
 Lab consumer run of [Alpha](https://github.com/bstruong/alpha) against the shared OpenAI-compatible lab ingress (JARVIS wake/lease via [homelab-k3s](https://github.com/bstruong/homelab-k3s)). Full capability-map ladder: **ruby → frontend → hotwire → manifest** for `qwen36-coder-hybrid` and `glm47-reap`.
 
@@ -68,7 +68,7 @@ Lab consumer run of [Alpha](https://github.com/bstruong/alpha) against the share
 
 Both models **clear shipping** on ruby / frontend / hotwire (**2/2** each). Measurement is strong through mid ladder: **ruby 4/4 both**; **frontend** qwen **4/4**, glm **3/4** (one L2 filter miss); **hotwire** both **4/5**, shared miss only on **L4 `slice-note-tags`**.
 
-Practical read: these local LLMs are **reliable for small Rails/Stimulus/Hotwire repairs under review**, not yet for **unattended multi-file Hotwire vertical slices**—qwen wanders into the wrong JS file; glm burns the tool budget without shipping `#note_tag`.
+Practical read: these local LLMs are **reliable for small Rails/Stimulus/Hotwire repairs under review**, not yet for **unattended multi-file Hotwire vertical slices**: qwen wanders into the wrong JS file; glm burns the tool budget without shipping `#note_tag`.
 
 ## Notes
 

@@ -1,8 +1,8 @@
-# Campaign notes — 2026-12-02 react-coding
+# Campaign notes: 2026-12-02 react-coding
 
 Lab consumer run of [Alpha](https://github.com/bstruong/alpha) against the shared OpenAI-compatible lab ingress (JARVIS wake/lease via [homelab-k3s](https://github.com/bstruong/homelab-k3s)). Graded `FROM=react` only for `qwen36-coder-hybrid` and `glm47-reap`.
 
-**Not qualified.** Notes-only — no top-level `qualifications/*__shipping.json` from this campaign (promote blocked; dirty Alpha worktree + `ALPHA_PROMOTE_LAB=0`). Failures are model/task outcomes, not infra.
+**Not qualified.** Notes-only: no top-level `qualifications/*__shipping.json` from this campaign (promote blocked; dirty Alpha worktree + `ALPHA_PROMOTE_LAB=0`). Failures are model/task outcomes, not infra.
 
 ## Job
 
@@ -54,7 +54,7 @@ Runner bake: image env `ALPHA_WEB_REACT_NODE_MODULES` with `vitest` + `react` pr
 | Fail class | `unknown` (product verifier fail; suite + stable_paths OK) |
 | What went wrong | Vitest product assert failed: rendered a React synthetic event object as a child (`value={e}` style mistake) instead of `e.target.value`. Same task **PASS** on qwen measurement and on glm shipping+measurement. |
 
-Plan success bar: shipping 2/2 **both** models — **not met** (qwen 1/2). Measurement ≥75% — **met** (both 100%).
+Plan success bar: shipping 2/2 **both** models: **not met** (qwen 1/2). Measurement ≥75%: **met** (both 100%).
 
 ## Capability TL;DR vs Stimulus frontend (Nov 13)
 
@@ -63,14 +63,14 @@ Plan success bar: shipping 2/2 **both** models — **not met** (qwen 1/2). Measu
 | Frontend (Stimulus) Nov 13 | both **2/2** | qwen **4/4**, glm **3/4** (L2 filter `unknown`) |
 | React (this Job) | glm **2/2**, qwen **1/2** | both **5/5** through L3 |
 
-Read: self-hosted models **can write small React components under review** on this Vite/JS ladder. glm cleared shipping+measurement cleanly and faster. qwen’s single miss was a classic controlled-input bug on shipping only — not infra, not wrong-file thrash. React L1–L3 looks **at least as strong as Stimulus mid-ladder**, with less filter flakiness than glm’s Nov 13 frontend miss; still **notes-only** (no qualify/promote). Unattended React and L4 multi-file slices remain out of scope.
+Read: self-hosted models **can write small React components under review** on this Vite/JS ladder. glm cleared shipping+measurement cleanly and faster. qwen’s single miss was a classic controlled-input bug on shipping only: not infra, not wrong-file thrash. React L1-L3 looks **at least as strong as Stimulus mid-ladder**, with less filter flakiness than glm’s Nov 13 frontend miss; still **notes-only** (no qualify/promote). Unattended React and L4 multi-file slices remain out of scope.
 
 ## Runs
 
-- `20261202T010511Z-react-coding` — qwen shipping
-- `20261202T010730Z-react-coding` — qwen measurement
-- `20261202T011543Z-react-coding` — glm shipping
-- `20261202T011636Z-react-coding` — glm measurement
+- `20261202T010511Z-react-coding`: qwen shipping
+- `20261202T010730Z-react-coding`: qwen measurement
+- `20261202T011543Z-react-coding`: glm shipping
+- `20261202T011636Z-react-coding`: glm measurement
 
 ## Notes
 

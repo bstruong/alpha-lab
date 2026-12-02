@@ -1,4 +1,4 @@
-# Campaign notes — 2026-11-03 glm47-reap apples-to-apples
+# Campaign notes: 2026-11-03 glm47-reap apples-to-apples
 
 Lab consumer run of [Alpha](https://github.com/bstruong/alpha) against a local OpenAI-compatible endpoint (homelab JARVIS wake/lease via [homelab-k3s](https://github.com/bstruong/homelab-k3s)).
 

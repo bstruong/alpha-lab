@@ -17,9 +17,9 @@ Consumers of the evidence index and delegation views **must fail closed**:
 
 Alpha’s top-level glob (`qualifications/*.json`) intentionally ignores
 archive subdirectories. Regenerating an active index is forbidden until
-Phase 7 **promote** (after Phases 0–6 deploy + fresh held-out evidence that
+Phase 7 **promote** (after Phases 0-6 deploy + fresh held-out evidence that
 meets `schemas/statistical-protocol.v1.yml`). This scaffolding PR only adds
-protocol/docs/fixtures — it does **not** create top-level shipping JSON,
+protocol/docs/fixtures: it does **not** create top-level shipping JSON,
 `manifest.json`, capability views, or **Unattended** routes.
 
 ## Historical archives
@@ -57,7 +57,7 @@ Before any future promote of a shipping qualification / active evidence index:
    Supporting evidence. Never claim 100% confidence.
 6. Do not regenerate this directory’s active evidence index or Unattended /
    delegation views until every criterion above passes on a Watchtower Job
-   after Phases 0–6 deploy. Absent index ⇒ **Review required**.
+   after Phases 0-6 deploy. Absent index ⇒ **Review required**.
 
 See `../baselines/README.md`, `../docs/statistical-protocol.md`,
 `../docs/fresh-campaigns-after-deploy.md`,
@@ -69,6 +69,6 @@ Publication (after a Watchtower campaign) still looks like:
 ```bash
 # On a launch client, after pulling sanitized artifacts from the campaign Job:
 export ALPHA_ROOT=/path/to/alpha-lab
-# Do not regenerate an active evidence index during scaffolding / Phases 0–6.
+# Do not regenerate an active evidence index during scaffolding / Phases 0-6.
 # bin/alpha qualify --manifest   # only after protocol criteria pass
 ```

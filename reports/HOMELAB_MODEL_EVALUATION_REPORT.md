@@ -1,8 +1,8 @@
-# Homelab Model Evaluation Report: Qwen 3.6 MoE, GLM-4.7 REAP, Qwen 2.5 14B, and the Gemma 4 Family — HISTORICAL
+# Homelab Model Evaluation Report: Qwen 3.6 MoE, GLM-4.7 REAP, Qwen 2.5 14B, and the Gemma 4 Family. HISTORICAL
 
 > **Historical.** Preserved for reference only. Linked run artifacts, active qualifications, or unpublished companion files from the original campaign may be absent from this checkout; broken relative targets were delinked or redirected to the Phase 0 archive. This report does **not** claim a current evidence index.
 
-**Evaluation Date:** October 16–17, 2026  
+**Evaluation Date:** October 16-17, 2026  
 **Node:** Lab host (`lab-node`)  
 **Hardware Profile:** AMD Ryzen 7 9700X (8C/16T, 32 MiB L3) | 32 GB DDR5-6000 CL36 | NVIDIA GeForce RTX 3060 12GB | Samsung 990 Pro NVMe  
 **Inference Engine Substrate:** `llama-server` (k3s pod with GPU passthrough and IPC_LOCK `mlock`)  
@@ -23,9 +23,9 @@ We conducted comprehensive, head-to-head empirical evaluation campaigns directly
 
 | Model Identity | Architecture / Quant | Offload Strategy | Peak VRAM | Host RAM | PII Scrubbing Pass@1 (Wall) | OCR Extraction Pass@1 (Wall) | Scoped Coding Pass@1 (Wall) | Daily Coding Pass@1 (Wall) | Email Triage Pass@1 (Wall) | Overall Qualifications Earned |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Gemma 4 E4B** | Dense Edge (4.8B) / `Q4_K_M` | **100% VRAM** | **3.77 GB** | **0 GB** | — | — | — | — | ✅ **1.0 (4/4)** (⚡ **10.1s**) | **`triager`** |
-| **Gemma 4 12B** | Dense Mid (12.0B) / `Q4_K_M` | **100% VRAM** | **8.64 GB** | **0 GB** | — | — | — | — | ✅ **1.0 (4/4)** (**22.4s**) | **`triager`** |
-| **Gemma 4 27B** | MoE (25.2B / 4B Act) / `Q4_K_M` | `--cpu-moe` Hybrid | **3.26 GB** | **15.0 GB** | — | — | — | — | ✅ **1.0 (4/4)** (**22.9s**) | **`triager`** |
+| **Gemma 4 E4B** | Dense Edge (4.8B) / `Q4_K_M` | **100% VRAM** | **3.77 GB** | **0 GB** | - |: | - |: | ✅ **1.0 (4/4)** (⚡ **10.1s**) | **`triager`** |
+| **Gemma 4 12B** | Dense Mid (12.0B) / `Q4_K_M` | **100% VRAM** | **8.64 GB** | **0 GB** | - |: | - |: | ✅ **1.0 (4/4)** (**22.4s**) | **`triager`** |
+| **Gemma 4 27B** | MoE (25.2B / 4B Act) / `Q4_K_M` | `--cpu-moe` Hybrid | **3.26 GB** | **15.0 GB** | - |: | - |: | ✅ **1.0 (4/4)** (**22.9s**) | **`triager`** |
 | **Qwen 2.5 Coder 14B** | Dense / `Q4_K_M` | **100% VRAM** (12GB 3060) | 10.47 GB | 4.8 GB | ✅ **1.0 (100%)** (2.0s) | ✅ **1.0 (100%)** (3.3s) | 0.0 (0/3) (140.5s) | 0.22 (2/9) (904.2s) | ✅ **1.0 (4/4)** (19.7s) | **`sanitizer`**, **`extractor`**, **`triager`** |
 | **Qwen 3.6 35B MoE** | MoE (A3B) / `UD-Q4_K_M` | Hybrid (8 VRAM / 32 DDR5) | 11.20 GB | 20.2 GB | ✅ **1.0 (100%)** (27.0s) | ✅ **1.0 (100%)** (33.1s) | **0.33 (1/3)** (307.0s) | ✅ **1.0 (9/9) PERFECT** (918.7s) | ✅ **1.0 (4/4)** (17.0s) | **`sanitizer`**, **`extractor`**, **`coder`**, **`triager`** |
 | **GLM-4.7 Flash REAP** | MoE (A3B) / `Q4_K_M` | 100% CPU MoE in DDR5 | 5.20 GB | 16.5 GB | ✅ **1.0 (100%)** (18.9s) | ✅ **1.0 (100%)** (22.5s) | **0.33 (1/3)** (492.6s) | ✅ **0.78 (7/9)** (2240.9s) | **0.75 (3/4)** (19.5s) | **`sanitizer`**, **`extractor`**, **`coder`**, **`triager`** |

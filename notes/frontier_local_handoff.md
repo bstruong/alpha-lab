@@ -52,7 +52,7 @@ Frontier must not receive raw statement text or message bodies with PII.
 5. **Review required (current default):** frontier or you must approve
    before any side effect (send, ledger write, CRM mutation).
 6. **Do not delegate:** vault money/recon lanes and any role lacking fresh
-   held-out evidence — frontier/you own the task.
+   held-out evidence: frontier/you own the task.
 7. Never re-prompt local to “try harder” after `money_invariant`,
    isolation, or recon fail-loud.
 8. Graded Alpha campaigns launch via Watchtower/homelab Jobs only; this
@@ -67,7 +67,7 @@ Frontier must not receive raw statement text or message bodies with PII.
 | Recon / money_invariant | You; local never silent-fix cents |
 | Triage P1 phishing / Suspect | You approve |
 | `status: abstain` | Treat as success of safety; escalate content |
-| Missing active evidence index | **Review required** — never select a default Own/Unattended model |
+| Missing active evidence index | **Review required**: never select a default Own/Unattended model |
 
 ## Product bindings (Phase 0)
 

@@ -1,4 +1,4 @@
-# Handoff: Qwen 3.8 Flash benchmark — HISTORICAL
+# Handoff: Qwen 3.8 Flash benchmark. HISTORICAL
 
 > **Historical.** Preserved for reference only. Linked run artifacts, active qualifications, or unpublished companion files from the original campaign may be absent from this checkout; broken relative targets were delinked or redirected to the Phase 0 archive. This report does **not** claim a current evidence index.
 
@@ -9,7 +9,7 @@
 | Item | State |
 |------|--------|
 | Engine | qwen4exp `llama-server`; **stopped** after last run |
-| Latest Flash run | **M1 + M2 only** — A/B/C **PASS**; primary decode **2.13 / 1.01** t/s (2k/8k) |
+| Latest Flash run | **M1 + M2 only**: A/B/C **PASS**; primary decode **2.13 / 1.01** t/s (2k/8k) |
 | Module 3 | Not refreshed; scorecard §3 may show prior HEALTHY + expensive planner |
 | Verdict | Flash = specialist reasoner; Tier-1 = daily coding; 32GB mmap ceiling |
 

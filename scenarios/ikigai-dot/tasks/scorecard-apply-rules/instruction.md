@@ -1,6 +1,6 @@
 You are **not** inventing a scorecard. Apply the **deterministic mapping rules** below to structured facts already extracted by CRM code. Output the exact integers those rules require.
 
-In product code, `ScorecardCalculator` only sums these five 1–4 fields and maps the total to follow-up cadence. Your job here is the rule table that would live next to that calculator.
+In product code, `ScorecardCalculator` only sums these five 1-4 fields and maps the total to follow-up cadence. Your job here is the rule table that would live next to that calculator.
 
 ### Mapping rules
 
@@ -28,9 +28,9 @@ If a rule’s condition is false, do not apply it. All five rules match this rec
 }
 ```
 
-`applied_rules` must list every matching rule id (exact strings R1–R5).
+`applied_rules` must list every matching rule id (exact strings R1-R5).
 
-### Structured facts (from CRM extractors — do not reinterpret prose)
+### Structured facts (from CRM extractors: do not reinterpret prose)
 
 ```json
 {

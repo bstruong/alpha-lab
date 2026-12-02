@@ -1,4 +1,4 @@
-# Stack Technology Brief — HISTORICAL
+# Stack Technology Brief. HISTORICAL
 
 > **Historical.** Preserved for reference only. Linked run artifacts, active qualifications, or unpublished companion files from the original campaign may be absent from this checkout; broken relative targets were delinked or redirected to the Phase 0 archive. This report does **not** claim a current evidence index.
 
@@ -28,7 +28,7 @@ Claims I could not verify are marked **[uncertain]** or **[inference]**.
 - **Problem it solves:** running models bigger than VRAM on commodity hardware. MoE models are the sweet spot, because only a few experts are touched per token.
 
 ### B. Architecture and mental model
-- **ggml:** the tensor and compute-graph library with the backends. The ggml README lists "Zero memory allocations during runtime" and 2–8-bit quantization plus MXFP4 and NVFP4.
+- **ggml:** the tensor and compute-graph library with the backends. The ggml README lists "Zero memory allocations during runtime" and 2-8-bit quantization plus MXFP4 and NVFP4.
 - **GGUF** (`ggml/docs/gguf.md`):
   - A single-file, key-value-metadata, mmap-friendly format.
   - Sharded models are named `-00001-of-0000N.gguf`; you load the first shard and the rest are found automatically.
@@ -105,14 +105,14 @@ Claims I could not verify are marked **[uncertain]** or **[inference]**.
 ### E. Strengths, limits, failure modes on 12 GB / 32 GB
 - **Strengths:** mature, one binary, easy router and presets, MoE CPU offload, quantized KV, ngram speculation with no extra model.
 - **Decode on `--cpu-moe` is bandwidth-bound.**
-  - Your `models.ini` assumes a ~60–65 GB/s Zen 5 single-CCD ceiling.
+  - Your `models.ini` assumes a ~60-65 GB/s Zen 5 single-CCD ceiling.
   - Qwen3.6-35B-A3B has about 20 GB of experts in RAM.
   - The 32 GB host is therefore tight, and the file notes the box was already in swap.
 - **The ~80 GB Flash model does not fit RAM.**
   - 80 GB on disk vs 32 GB RAM means `load-mode = mmap` pages from NVMe.
   - Your own scorecard shows decode of 1.71 → 0.13 tok/s as context grows.
   - That pattern is consistent with page-fault thrash. **[inference]**
-- **Speculation can hurt on MoE.** Verifying a 48–64 token ngram draft touches many unique experts. On an mmap-paged model that could cause large page-ins. **[inference, untested]**
+- **Speculation can hurt on MoE.** Verifying a 48-64 token ngram draft touches many unique experts. On an mmap-paged model that could cause large page-ins. **[inference, untested]**
 - **KV shifting vs hybrid models:**
   - On Qwen3.6 (hybrid, with Gated-DeltaNet layers), `cache-reuse` does not apply; context checkpoints do.
   - Your preset comments say this too.
@@ -340,7 +340,7 @@ Claims I could not verify are marked **[uncertain]** or **[inference]**.
 - **Recommended tuning order** (Hardware-Setup-Guides):
   1. CUDA build.
   2. `--load-mode none` and `-fit off`.
-  3. Conservative cache, keeping 1–2 GiB of VRAM free.
+  3. Conservative cache, keeping 1-2 GiB of VRAM free.
   4. Measure prefill and decode separately.
   5. Raise cache slots when misses dominate.
   6. Raise `-ub` only if prefill needs it.
@@ -367,7 +367,7 @@ Claims I could not verify are marked **[uncertain]** or **[inference]**.
 - The cache needs the whole cold expert source in RAM (`--load-mode none`) or mmap. With mmap the wiki says "page faults and eviction can dominate", and automatic pinning doesn't apply to mapped sources.
   - The Flash Next UD-Q3_K_XL experts are 53,237 MiB. Your 80 GB model on 32 GB RAM is outside every owner-verified case.
   - It is not tested at less than 62 GiB RAM. **[inference: the fork's gain would likely be limited, and the cache could help only by keeping the hottest experts on the GPU]**
-- **KV budget on 12 GB:** the benchmark geometries used 4k–64k context. Your 256k q8 KV (~2.66 GiB per your own `models.ini` math) is not in any recorded run. The cache slots and KV compete for the same ~11 GiB of usable VRAM.
+- **KV budget on 12 GB:** the benchmark geometries used 4k-64k context. Your 256k q8 KV (~2.66 GiB per your own `models.ini` math) is not in any recorded run. The cache slots and KV compete for the same ~11 GiB of usable VRAM.
 - **Hardware differences [inference]:** the owner's test card (5070 Ti) has much higher memory bandwidth and likely a faster PCIe link than a 3060 on PCIe 4.0 x16. Expert-miss transfer cost will be higher on Workstation.
 - **Build target:** the 3060 is sm_86. The Docker page lists `CUDA_DOCKER_ARCH=86` for RTX 30 series. The owner builds used `120a-real`, so rebuild with `-DCMAKE_CUDA_ARCHITECTURES=86`.
 - **Single GPU only:** no row or tensor split across GPUs. That is fine for you.
@@ -402,7 +402,7 @@ llama context → ggml graph → CUDA backend (attention, SSM, shared experts, o
 weights: GGUF (mlock'd in RAM for Qwen3.6; mmap'd from NVMe for Flash; PLE table via lazy/mmap)   KV: VRAM
 ```
 
-- **Flash reality check:** the full ~80 GB mmap'd model competes with a 32 GB page cache. Your `reports/FRONTIER_EVAL_SCORECARD.md` shows decode falling from 1.71 to 0.13 tok/s as context grows, and TTFT of 12–30 s.
+- **Flash reality check:** the full ~80 GB mmap'd model competes with a 32 GB page cache. Your `reports/FRONTIER_EVAL_SCORECARD.md` shows decode falling from 1.71 to 0.13 tok/s as context grows, and TTFT of 12-30 s.
 - **Two-model handoff:** the 10.3 s swap latency in the same scorecard is router unload-then-load, and the model reload is dominated by disk.
 - **If you used the fork:** the same path, except routed experts would be GPU-resident slots copied over PCIe from host RAM. The cold source must still be resident, or mmap with page-fault risk.
 
@@ -424,7 +424,7 @@ weights: GGUF (mlock'd in RAM for Qwen3.6; mmap'd from NVMe for Flash; PLE table
 - **Judgment channel:** spec-wins grades the agent's report. Your suite has Test C (≤ 5 bullet scratchpad), a format constraint rather than judgment.
 - **Planner/worker handoff** (`tests/benchmark_suite/pipeline`, `specs/BENCHMARK_ARCH_PLAN.md`) has no spec-wins analogue. It is orthogonal.
 - **Tension to resolve:**
-  - `harness/pi/SYSTEM.md` forces 3–5 bullet reasoning and `reports/EVAL_REVIEW.md` already judges that "harmful" for the large model.
+  - `harness/pi/SYSTEM.md` forces 3-5 bullet reasoning and `reports/EVAL_REVIEW.md` already judges that "harmful" for the large model.
   - spec-wins shows Flash did well with open exploration (fuzzing, long reports). Test C's constraint may measure instruction following at the cost of capability.
 
 **Lessons to import from spec-wins**
@@ -471,7 +471,7 @@ weights: GGUF (mlock'd in RAM for Qwen3.6; mmap'd from NVMe for Flash; PLE table
 6. **Know which regime each preset is in.**
    - `qwen36-coder`: RAM-resident (`mlock`, `cpu-moe`). Watch memlock limits and swap; the preset itself notes a 32 GB box tight on RAM.
    - `qwen3.8-flash`: NVMe/page-cache bound. Measure page faults and I/O pressure during decode, not just tok/s.
-7. **Quantify speculation on Flash.** Compare `spec-type = ngram-mod` vs `none` at the same context. Verification of 48–64 token drafts could worsen paging. **[hypothesis]**
+7. **Quantify speculation on Flash.** Compare `spec-type = ngram-mod` vs `none` at the same context. Verification of 48-64 token drafts could worsen paging. **[hypothesis]**
 8. **Reasoning-budget interplay.**
    - Server `reasoning-budget = 2048` and Pi `maxTokens = 4096`.
    - For benchmarks, set `max_tokens` large enough that content isn't starved. Your graders already read both fields.
@@ -481,7 +481,7 @@ weights: GGUF (mlock'd in RAM for Qwen3.6; mmap'd from NVMe for Flash; PLE table
 12. **Sandbox Pi for unattended runs.** It has no permission system.
 13. **If you test the fork:**
     - Do it on Qwen3.6-35B only, with `-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=86`.
-    - Use `--load-mode none -fit off --moe-expert-cache-size <small> --experimental-logs`, then raise the cache while keeping 1–2 GiB of VRAM free.
+    - Use `--load-mode none -fit off --moe-expert-cache-size <small> --experimental-logs`, then raise the cache while keeping 1-2 GiB of VRAM free.
     - Check that the grouped counters show `covered > 0`.
 
 ### 5.5 Inconsistencies in the sources

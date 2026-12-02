@@ -21,5 +21,5 @@ insufficient statistical evidence, and incomplete provenance).
 
 ## Related archives
 
-- `../archive-v1/` — legacy `alpha.qualification.v1` artifacts
-- `../archive-sinatra/` — retired sinatra_coder shipping snapshots
+- `../archive-v1/`: legacy `alpha.qualification.v1` artifacts
+- `../archive-sinatra/`: retired sinatra_coder shipping snapshots

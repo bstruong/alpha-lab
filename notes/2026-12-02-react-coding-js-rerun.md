@@ -1,8 +1,8 @@
-# Campaign notes — 2026-12-02 react-coding JS re-run
+# Campaign notes: 2026-12-02 react-coding JS re-run
 
 Lab consumer re-run of [Alpha](https://github.com/bstruong/alpha) against the shared OpenAI-compatible lab ingress (JARVIS wake/lease via [homelab-k3s](https://github.com/bstruong/homelab-k3s)). Graded `FROM=react` for `qwen36-coder-hybrid` and `glm47-reap` (JS `react-coding` scores below; this pin’s stage order also continued into `react-ts`).
 
-**Not qualified.** Notes-only — no top-level `qualifications/*__shipping.json` from this campaign (promote blocked; dirty Alpha worktree + `ALPHA_PROMOTE_LAB=0`). Failures are model/task outcomes, not infra.
+**Not qualified.** Notes-only: no top-level `qualifications/*__shipping.json` from this campaign (promote blocked; dirty Alpha worktree + `ALPHA_PROMOTE_LAB=0`). Failures are model/task outcomes, not infra.
 
 ## Job
 
@@ -59,10 +59,10 @@ qwen shipping `controlled-input` did **not** fail again; the single miss moved t
 
 ## Runs (JS)
 
-- `20261202T020359Z-react-coding` — qwen shipping
-- `20261202T020724Z-react-coding` — qwen measurement
-- `20261202T021816Z-react-coding` — glm shipping
-- `20261202T021916Z-react-coding` — glm measurement
+- `20261202T020359Z-react-coding`: qwen shipping
+- `20261202T020724Z-react-coding`: qwen measurement
+- `20261202T021816Z-react-coding`: glm shipping
+- `20261202T021916Z-react-coding`: glm measurement
 
 ## Notes
 

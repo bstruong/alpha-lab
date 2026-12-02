@@ -1,10 +1,10 @@
-# Qwen 3.8 Flash Benchmark Report (Workstation) — HISTORICAL
+# Qwen 3.8 Flash Benchmark Report (Workstation). HISTORICAL
 
 > **Historical.** Preserved for reference only. Linked run artifacts, active qualifications, or unpublished companion files from the original campaign may be absent from this checkout; broken relative targets were delinked or redirected to the Phase 0 archive. This report does **not** claim a current evidence index.
 
 **Canonical aggregate** of Flash benchmark iterations on Workstation.  
 **Date range:** 2026-10-07 (v1 exploratory → v3 full suite → v3+ Module 1+2 refresh)  
-**Do not re-run from this doc** unless you intend to burn ~45–75 minutes of wall time with the engine up.
+**Do not re-run from this doc** unless you intend to burn ~45-75 minutes of wall time with the engine up.
 
 Related artifacts:
 
@@ -26,11 +26,11 @@ Historical host logs (not in git): `/tmp/frontier_benchmark.log`, `/tmp/frontier
 
 | Item | Value |
 |------|--------|
-| Host | **Workstation** — AMD Ryzen 7 9700X (8C/16T), RTX 3060 12GB, 32GB DDR5, Samsung 990 Pro NVMe (Btrfs zstd:3) |
+| Host | **Workstation**: AMD Ryzen 7 9700X (8C/16T), RTX 3060 12GB, 32GB DDR5, Samsung 990 Pro NVMe (Btrfs zstd:3) |
 | Engine binary | Custom CUDA `llama-server` at `experiments/llama.cpp-qwen4exp/build/bin/llama-server` (commit `4d756bc+`, **qwen4exp**). System package `llama.cpp-cuda` b10631 lacks `LLM_ARCH_QWEN4EXP`. |
 | Router | `llama-up.sh router … --models-max 1` (one resident model; Flash↔Tier-1 swaps unload/load) |
-| Flash preset | `[qwen3.8-flash]` / alias `qwen-3.8-flash` — `load-mode = mmap`, `n-cpu-moe = 56`, `ctx-size = 69632`, `parallel = 1`, `spec-type = none`, KV `q4_0` |
-| Tier-1 worker | `[qwen36-coder]` — RAM-resident path (`mlock` / `cpu-moe` when memlock allows) |
+| Flash preset | `[qwen3.8-flash]` / alias `qwen-3.8-flash`: `load-mode = mmap`, `n-cpu-moe = 56`, `ctx-size = 69632`, `parallel = 1`, `spec-type = none`, KV `q4_0` |
+| Tier-1 worker | `[qwen36-coder]`: RAM-resident path (`mlock` / `cpu-moe` when memlock allows) |
 | Flash weights | ~80 GB sharded GGUF under `models/Qwen3.8-Flash-Next-AD-3.84bpw-IQ4_XS-M64/` (gitignored `*.gguf`) |
 | Pi | `harness/pi/models.json` Flash `contextWindow: 69632` (matches preset) |
 
@@ -68,13 +68,13 @@ Source: `/tmp/frontier_benchmark.log` (not committed).
 
 Source: `/tmp/frontier_benchmark_v3.log` + retained pipeline block in `frontier_full_eval.json`.
 
-Rough wall: M1 ~12.5 min (incl. uncapped 32k/64k decode) + M2 ~30–35 min + M3 planner-heavy (~23 min with retry) ≈ **~70–75 min**.
+Rough wall: M1 ~12.5 min (incl. uncapped 32k/64k decode) + M2 ~30-35 min + M3 planner-heavy (~23 min with retry) ≈ **~70-75 min**.
 
 | Module | Result |
 |--------|--------|
 | Telemetry (sample) | 2k decode **2.0** t/s; 8k **1.0** t/s; 32k/64k ~0.22/0.21 t/s (full decode measured) |
-| Spec traps | **A PASS**, **B PASS**, **C FAIL** (`has_merge: false` — fib present, merge_sort missing) |
-| Pipeline | Swap **11.468 s**, worker **11.433 s**, worker success ✅ — overall **HEALTHY**, but planner **`wall_sec` ≈ 1366** / `completion_tokens` 5000 across 2 requests (expensive) |
+| Spec traps | **A PASS**, **B PASS**, **C FAIL** (`has_merge: false`: fib present, merge_sort missing) |
+| Pipeline | Swap **11.468 s**, worker **11.433 s**, worker success ✅: overall **HEALTHY**, but planner **`wall_sec` ≈ 1366** / `completion_tokens` 5000 across 2 requests (expensive) |
 
 ### 3.3 Latest: Module 1 + Module 2 only (v3+, 2026-10-07)
 
@@ -101,7 +101,7 @@ Wall: M1 ~341 s (~5.7 min); M2 ~2058 s (~34.3 min); per-trap ≈ A 748s / B 949s
 | **B** Multi-file consistency | ✅ PASS | Oracle confirmed `tenant_id, user_id, amount` reach core |
 | **C** Named deliverables | ✅ PASS | `merge_sort` + fib present; no retry needed |
 
-#### Pipeline (stale — retained from §3.2)
+#### Pipeline (stale: retained from §3.2)
 
 Scorecard §3 still shows the prior HEALTHY pipeline with expensive planner. Re-run `scripts/run_module3_pipeline.py` under router when ready to refresh.
 
@@ -114,7 +114,7 @@ Scorecard §3 still shows the prior HEALTHY pipeline with expensive planner. Re-
 - **Strengths:** With v3+ oracles and deliverable grading, Flash clears precision and multi-file traps that earlier harnesses (and Tier-1 alone) missed. Useful as planner / architect / hard-reviewer when quality justifies slow tokens.
 - **Limits:** Primary decode is ~**2.1 / 1.0 t/s** at 2k/8k under mmap. Long-context decode is NVMe-bound. Full-suite wall time is dominated by Flash generation, especially planner phases without a tight token cap.
 - **Tier-1 (`qwen36-coder`):** Keep as coding / iteration engine (RAM-resident, ~tens of t/s class when healthy).
-- **Hardware truth:** **32GB is the ceiling** for this Flash quant — you cannot mlock the expert set; mmap+paging is mandatory.
+- **Hardware truth:** **32GB is the ceiling** for this Flash quant: you cannot mlock the expert set; mmap+paging is mandatory.
 
 ---
 
@@ -129,8 +129,8 @@ Scorecard §3 still shows the prior HEALTHY pipeline with expensive planner. Re-
 
 ## 6. What this PR ships (code + docs)
 
-- `tests/benchmark_suite/` — common knobs, reporting, telemetry, spec traps + fixtures, pipeline
-- `scripts/run_module{1,2,3}_*.py`, `run_full_benchmark.py` — independent runners
+- `tests/benchmark_suite/`: common knobs, reporting, telemetry, spec traps + fixtures, pipeline
+- `scripts/run_module{1,2,3}_*.py`, `run_full_benchmark.py`: independent runners
 - Engine/harness Flash enablement: `engine/models.ini` Flash preset + slot-save-path, `workstation.env` → qwen4exp binary, `setup-memlock.sh` mkdir fix, Pi Flash model entry, `pi-monitored.sh` model→preset mapping
 - Reports: this file, scorecard, JSON dumps, stack brief, trimmed handoff / next-run docs
 
