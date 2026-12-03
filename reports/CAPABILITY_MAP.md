@@ -38,7 +38,7 @@ Fresh **shipping + measurement** campaigns must be re-run as Watchtower/homelab 
 
 Vault / ledger batteries encode sapphire invariants (integer cents, fail-loud recon, closed schemas, zero PII egress) as **Ruby/Rails Alpha scenarios**. They do not run the Python Vault.
 
-Web coding progression shares one Rails app (`scenarios/web-rails/library`) and is ordered: qualify `ruby_coder` before `frontend_coder`, then `hotwire_coder`. Graders require rendered-product checks (Ferrum/Cuprite); source-only near-misses fail. Resume with `ALPHA_CAMPAIGN_FROM=ruby|frontend|hotwire`.
+Web coding progression shares one Rails app (`scenarios/web-rails/library`) and is ordered: qualify `ruby_coder` before `frontend_coder`, then `hotwire_coder`. Graders require rendered-product checks (Ferrum/Cuprite); source-only near-misses fail. Continue with `ALPHA_CAMPAIGN_FROM=ruby|frontend|hotwire`.
 
 ## Requal procedure (historical; Watchtower Jobs only)
 
