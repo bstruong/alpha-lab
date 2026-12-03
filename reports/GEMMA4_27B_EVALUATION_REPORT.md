@@ -17,7 +17,7 @@ Google's **Gemma 4 27B / 26B-A4B Instruct** was evaluated against the standardiz
 
 **Result:** Gemma 4 27B achieved a **perfect 1.00 (4/4) Pass@1** in **22.9 seconds total wall time**. 
 
-By utilizing `--cpu-moe` hybrid offloading, the model placed its 4B active attention/shared tensors in GPU VRAM (**only 3.26 GB VRAM**, leaving **8.63 GB VRAM free**) while holding routed experts across host DDR5 RAM (**~15 GB RAM**). Despite running experts across the system memory bus, the sparse 4B active parameter footprint enabled an impressive decode speed of **~32.8 tok/s** (~1.12s per email), matching the speed of dense 12B/14B models while delivering heavy-weight reasoning depth.
+By utilizing `--cpu-moe` hybrid offloading, the model placed its 4B active attention/shared tensors in GPU VRAM (**only 3.26 GB VRAM**, leaving **8.63 GB VRAM free**) while holding routed experts across host DDR5 RAM (**~15 GB RAM**). Despite running experts across the system memory bus, the sparse 4B active parameter footprint reached **~32.8 tok/s** decode (~1.12s per email), matching dense 12B/14B models while keeping heavy-weight reasoning depth.
 
 ### Comprehensive Head-to-Head Scorecard Across All Models
 
