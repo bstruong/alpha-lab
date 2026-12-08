@@ -1,0 +1,78 @@
+name: shrek-review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  loc-gate:
+    name: loc-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Diff size gate
+        id: gate
+        env:
+          MAX: "150"
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          set +e
+          ./scripts/check-diff-size.sh "$base"
+          code=$?
+          set -e
+          labels='${{ toJson(github.event.pull_request.labels.*.name) }}'
+          if echo "$labels" | grep -Fq 'large-change-approved'; then
+            echo "override=true" >> "$GITHUB_OUTPUT"
+            echo "LOC gate overridden by large-change-approved"
+            exit 0
+          fi
+          echo "override=false" >> "$GITHUB_OUTPUT"
+          exit "$code"
+
+  sticky-verdict:
+    name: sticky-verdict
+    runs-on: ubuntu-latest
+    needs: loc-gate
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Post or update sticky verdict
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAX: "150"
+        run: |
+          marker='<!-- alpha-lab-shrek-review -->'
+          base="${{ github.event.pull_request.base.sha }}"
+          labels='${{ toJson(github.event.pull_request.labels.*.name) }}'
+          set +e
+          ./scripts/check-diff-size.sh "$base"
+          code=$?
+          set -e
+          if [[ $code -eq 0 ]]; then
+            verdict="APPROVED"
+            detail="- Diff size within ${MAX} LOC gate."
+          elif echo "$labels" | grep -Fq 'large-change-approved'; then
+            verdict="APPROVED"
+            detail="- Over LOC gate but labeled large-change-approved."
+          else
+            verdict="FLAGGED"
+            detail="- Diff exceeds ${MAX} LOC; add large-change-approved or shrink the PR."
+          fi
+          body="$(printf '%s\n**Verdict: %s**\n%s\n' "$marker" "$verdict" "$detail")"
+          pr="${{ github.event.pull_request.number }}"
+          repo="${{ github.repository }}"
+          existing="$(gh api "repos/${repo}/issues/${pr}/comments" --jq \
+            ".[] | select(.body | contains(\"${marker}\")) | .id" | head -n1)"
+          if [[ -n "$existing" ]]; then
+            gh api -X PATCH "repos/${repo}/issues/comments/${existing}" -f body="$body"
+          else
+            gh api -X POST "repos/${repo}/issues/${pr}/comments" -f body="$body"
+          fi

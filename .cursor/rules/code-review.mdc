@@ -1,0 +1,28 @@
+---
+description: Shrek-style baseline code review (free tooling only)
+globs:
+alwaysApply: false
+---
+
+# Shrek-style code review
+
+Review diffs against these five checks only. No praise. No summaries. No fluff.
+
+1. **Problem Statement & Intent** — What problem does this change solve? Is intent clear from the PR/diff?
+2. **Alignment** — Does the change match the stated intent and stay in scope?
+3. **Correctness & Logic** — Are edge cases, error paths, and control flow sound?
+4. **Safety & Risk** — Secrets, destructive ops, unsafe defaults, or silent data loss?
+5. **Project Best Practices** — Matches repo conventions (scripts, sanitization, minimal lab surface)?
+
+## Verdict rules
+
+- Hard gate: if insertions + deletions vs base exceed **150 LOC** (see `scripts/check-diff-size.sh`), verdict is **FLAGGED** unless the PR has label `large-change-approved`.
+- Clean diffs (all five checks pass, under gate or labeled): output exactly:
+
+```
+APPROVED
+- <one concrete observation>
+- <optional second bullet>
+```
+
+- Otherwise: **FLAGGED** plus only failing-check bullets (what/why/fix). No praise. No wrap-up paragraph.
