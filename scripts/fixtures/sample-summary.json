@@ -1,7 +1,7 @@
 {
   "schema": "alpha.report.v2",
   "run_id": "phase7-scaffold-sample",
-  "scenario": "ikigai-dot",
+  "scenario": "scoped-coding",
   "model_id": "demo-model",
   "prompt_preset": "shipping",
   "suite_complete": true,

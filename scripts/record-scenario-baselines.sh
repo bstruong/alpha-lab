@@ -3,9 +3,10 @@
 # Zero-model integrity controls only. Does not invent green results.
 # Prefer Watchtower Jobs for graded model evidence; this script may run on a
 # launch client as a diagnostic when Alpha is available locally.
+# Ops/Sapphire/ikigai: set ALPHA_LAB_ROOT to a friday-labs checkout.
 set -euo pipefail
 
-SCENARIO_ID="${1:-ikigai-dot}"
+SCENARIO_ID="${1:?scenario_id required (ops/ikigai → friday-labs checkout)}"
 
 if [[ -z "${ALPHA_LAB_ROOT:-}" ]]; then
   echo "FAIL: set ALPHA_LAB_ROOT to your alpha-lab checkout" >&2

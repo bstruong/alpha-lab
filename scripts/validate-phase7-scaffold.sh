@@ -49,39 +49,13 @@ for section in "Can do" "Cannot reliably do" "Not evaluated" "Delegation decisio
 done
 ok "outcome-first report docs present"
 
-# 4) Held-out parameterized fixtures + trial plan
-[[ -f scenarios/ikigai-dot/held_out/trial_plan.yml ]] || fail "missing trial_plan.yml"
-[[ -f scenarios/ikigai-dot/held_out/fixture_set.yml ]] || fail "missing fixture_set.yml"
-python3 scripts/lib/content_hash.py scenario "$ROOT" ikigai-dot >/tmp/phase7-ikigai-hash.json
-python3 - <<'PY'
-import json, sys
-from pathlib import Path
-meta = json.loads(Path("/tmp/phase7-ikigai-hash.json").read_text())
-fx = Path("scenarios/ikigai-dot/held_out/fixture_set.yml").read_text()
-plan = Path("scenarios/ikigai-dot/held_out/trial_plan.yml").read_text()
-declared = None
-for line in fx.splitlines():
-    if line.startswith("fixture_set_hash:"):
-        declared = line.split(":", 1)[1].strip()
-if declared != meta["fixture_set_hash"]:
-    print(f"fixture_set_hash mismatch declared={declared} recomputed={meta['fixture_set_hash']}")
-    sys.exit(1)
-if "agent_visible: false" not in fx or "agent_visible: false" not in plan:
-    print("held_out manifests must declare agent_visible: false"); sys.exit(1)
-if "separates_coverage_from_reliability: true" not in fx:
-    print("fixture_set must separate coverage from reliability"); sys.exit(1)
-if "seeds:" not in plan or "instances:" not in plan:
-    print("trial_plan must declare seeds and instances"); sys.exit(1)
-cases = list(Path("scenarios/ikigai-dot/held_out/cases").rglob("case-*.yml"))
-if len(cases) < 10:
-    print(f"expected >=10 held-out cases (2 instances x 5 tasks), found {len(cases)}"); sys.exit(1)
-for path in cases:
-    body = path.read_text()
-    if "agent_visible: false" not in body:
-        print(f"{path} missing agent_visible: false"); sys.exit(1)
-print(f"held_out_ok cases={len(cases)} fixture_set_hash={declared}")
-PY
-ok "held-out fixtures + seeds/instances hash-ok"
+# 4) Ops held-out fixtures live in friday-labs (not reintroduced here)
+if [[ -d scenarios/ikigai-dot ]]; then
+  fail "scenarios/ikigai-dot must not exist here; use friday-labs for ops held-out"
+fi
+rg -n 'friday-labs' docs/FORK.md README.md docs/fresh-campaigns-after-deploy.md >/dev/null \
+  || fail "docs must point ops held-out / campaigns at friday-labs"
+ok "ops held-out ownership documented (friday-labs); no local ikigai tree"
 
 # 5) Outcome renderer scaffolding (offline sample; no GPU)
 chmod +x scripts/render-outcome-report.py
@@ -119,3 +93,4 @@ ok "fresh-campaigns-after-deploy runbook present"
 echo
 echo "Phase 7 scaffold validation PASSED"
 echo "Blocked on merge/deploy of Phases 0–6 before live Watchtower campaigns or Unattended promote."
+echo "Ops/Sapphire/ikigai campaigns: use friday-labs as the lab root."

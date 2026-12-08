@@ -23,3 +23,10 @@ insufficient statistical evidence, and incomplete provenance).
 
 - `../archive-v1/`: legacy `alpha.qualification.v1` artifacts
 - `../archive-sinatra/`: retired sinatra_coder shipping snapshots
+
+## FRIDAY cutover
+
+Ops-role artifacts (`triager`, `sanitizer`, `extractor`, `crm_ops`) were
+removed from this archive and live in
+[`friday-labs`](https://github.com/bstruong/friday-labs). This directory retains
+coding-role (`*_coder`) historical shipping JSON only.

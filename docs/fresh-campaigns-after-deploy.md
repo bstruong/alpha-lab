@@ -4,13 +4,18 @@ This document is the **operator runbook** for Phase 7 graded campaigns. Do not
 execute it until Phases 0-6 are merged and deployed. This scaffolding PR does
 **not** submit Jobs, wake JARVIS, or regenerate qualifications.
 
+**Lab root:** coding campaigns publish sanitized artifacts to **alpha-lab**;
+ops / Sapphire / ikigai campaigns use [`friday-labs`](https://github.com/bstruong/friday-labs)
+as `ALPHA_ROOT` / lab checkout. See [`FORK.md`](FORK.md).
+
 ## Preconditions (fail closed)
 
 1. Homelab native `jarvis-gpu` Lease + Watchtower campaign Job path deployed.
 2. Alpha first-attempt scoring, sandbox isolation, provenance/run manifests, and
    submission-only kick merged.
 3. Alpha-lab Phase 0 archive in place (no active Own/Unattended routes).
-4. Lab-owned scenarios + held-out `fixture_set_hash` + `trial_plan.yml` present.
+4. Lab-owned scenarios + held-out `fixture_set_hash` + `trial_plan.yml` present
+   (ops/ikigai in friday-labs; coding batteries in Alpha / future alpha-lab trees).
 5. Matching oracle-pass and nop-fail baselines for the **exact** scenario hash
    and Alpha harness revision about to run.
 6. `schemas/statistical-protocol.v1.yml` pinned; cite `protocol_version: 1.0.0`.
@@ -30,7 +35,7 @@ export ALPHA_GIT_SHA='<40-char alpha commit>'
 export ALPHA_LAB_GIT_SHA='<40-char alpha-lab commit>'
 export HOMELAB_GIT_SHA='<40-char homelab-k3s commit>'
 # Optional explicit refs must equal those SHAs: never main/latest.
-export ALPHA_ROOT='/path/to/alpha-lab'   # lab scenarios + protocol on the Job PVC/checkout
+export ALPHA_ROOT='/path/to/alpha-lab'   # coding lab; use friday-labs for ops/ikigai
 
 cd /path/to/alpha
 ./scripts/alpha_watchtower_kick.sh
@@ -51,7 +56,7 @@ The Watchtower Job owns: run id, Lease acquire/renew/release, JARVIS scale
 4. Compute Wilson 95% intervals; separate **coverage** from **reliability**.
 5. Finalize `run_manifest.json`; keep raw traces under ignored `results/runs/`.
 6. Publish only sanitized summary + report + (later) qualification into
-   alpha-lab in one clean commit.
+   alpha-lab (coding) or friday-labs (ops/Sapphire/ikigai) in one clean commit.
 
 ## Promote gate (after successful Job)
 
