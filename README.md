@@ -1,8 +1,33 @@
 # alpha-lab
 
-Sanitized campaign reports and qualification snapshots from [Alpha](https://github.com/bstruong/alpha), a headless evaluation harness for self-hosted open-weight LLMs.
+**Status:** active. Published campaign evidence lives here; regenerating an active evidence index is planned for Phase 7.
 
-The harness and graders live in Alpha. Graders are deterministic (exit codes, assertions, AST checks, schema validation). There are no LLM judges. Clone Alpha to run campaigns; publish sanitized outputs here.
+Sanitized campaign reports, qualification snapshots, and lab-owned eval scenarios for [Alpha](https://github.com/bstruong/alpha). Alpha is a headless evaluation harness: deterministic graders (exit codes, assertions, AST checks, schema validation), no LLM judges, against any OpenAI-compatible endpoint (llama-server, vLLM, Ollama, and similar). Aimed at operators and contributors who publish or consume those artifacts.
+
+Clone Alpha to run campaigns. Publish sanitized outputs here.
+
+## Quick start
+
+```bash
+# Harness (Alpha) + this lab checkout
+git clone https://github.com/bstruong/alpha.git
+git clone https://github.com/bstruong/alpha-lab.git
+
+# Any OpenAI-compatible chat completions base
+export OPENAI_BASE_URL="http://127.0.0.1:8080/v1"
+export ALPHA_ROOT="/path/to/alpha-lab"
+
+# From the Alpha checkout: zero-model integrity (no GPU required)
+bin/alpha doctor
+bin/alpha oracle --scenario ikigai-dot
+
+# Client-side checks in this repo (validators and report shape)
+./scripts/validate-phase3-evidence-rules.sh
+./scripts/validate-phase7-scaffold.sh
+./scripts/render-outcome-report.py --fixture scripts/fixtures/sample-summary.json | head
+```
+
+Graded model campaigns run as Watchtower Jobs in the lab environment. Laptops may launch and monitor; they do not host graded runners. See [`docs/fresh-campaigns-after-deploy.md`](docs/fresh-campaigns-after-deploy.md).
 
 ## Layout
 
@@ -27,6 +52,10 @@ Shared Alpha batteries (`email-triage`, vault and ledger scenarios, and similar)
 ## Sanitization
 
 No personal emails, LAN/Tailscale IPs, MAC addresses, secrets, private hostnames, or real bank identifiers. Prefer neutral placeholders such as `<apiserver-hostname>` and `<node-ip>`. Loopback `127.0.0.1` is fine.
+
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## License
 
