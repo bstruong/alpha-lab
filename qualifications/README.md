@@ -2,9 +2,8 @@
 
 ## Active evidence index
 
-**None.** Phase 0 of the benchmark simplification archived all top-level
-`alpha.qualification.v2` shipping artifacts and `manifest.json` under
-`archive-v2-pre-simplification/`.
+**None.** Phase 0 of the benchmark simplification archived shipping artifacts
+and `manifest.json` under `archive-v2-pre-simplification/`.
 
 Consumers of the evidence index and delegation views **must fail closed**:
 
@@ -18,17 +17,20 @@ Consumers of the evidence index and delegation views **must fail closed**:
 Alpha’s top-level glob (`qualifications/*.json`) intentionally ignores
 archive subdirectories. Regenerating an active index is forbidden until
 Phase 7 **promote** (after Phases 0-6 deploy + fresh held-out evidence that
-meets `schemas/statistical-protocol.v1.yml`). This scaffolding PR only adds
+meets `schemas/statistical-protocol.v1.yml`). This scaffolding only keeps
 protocol/docs/fixtures: it does **not** create top-level shipping JSON,
 `manifest.json`, capability views, or **Unattended** routes.
 
-## Historical archives
+## Historical archives (this repo)
 
 | Path | Contents |
 |---|---|
-| `archive-v2-pre-simplification/` | Pre-correction `alpha.qualification.v2` + manifest |
-| `archive-v1/` | Legacy `alpha.qualification.v1` |
-| `archive-sinatra/` | Retired sinatra_coder snapshots |
+| `archive-v2-pre-simplification/` | Pre-correction **coding** `alpha.qualification.v2` + filtered manifest (`*_coder` roles) |
+| `archive-v1/` / `archive-sinatra/` | Legacy / retired coding snapshots when present |
+
+Ops / Sapphire / ikigai qualification archives (`triager`, `sanitizer`,
+`extractor`, `crm_ops`) live in
+[`friday-labs`](https://github.com/bstruong/friday-labs).
 
 ## Campaign execution invariant
 
@@ -44,10 +46,10 @@ Before any future promote of a shipping qualification / active evidence index:
    (`include_invariant: false`). Oracle/debug profiles may include them.
 2. Held-out fixtures under `scenarios/<id>/held_out/` must exist, hash-match
    `fixture_set.yml`, declare seeds/instances in `trial_plan.yml`, and remain
-   invisible to evaluated agents.
+   invisible to evaluated agents. Ops/ikigai held-out lives in friday-labs.
 3. Matching `baselines/<id>/oracle-pass__<scenario_hash>__<harness_rev>.json`
    and `nop-fail__…json` artifacts must both have `observed_ok: true` for the
-   exact scenario content hash and Alpha harness revision. Do not invent green
+   exact scenario content hash and harness revision. Do not invent green
    control results.
 4. Campaign evidence must satisfy `schemas/statistical-protocol.v1.yml`
    (exact N/D, Wilson intervals, min sample size, per-skill floors, canonical
@@ -67,8 +69,8 @@ See `../baselines/README.md`, `../docs/statistical-protocol.md`,
 Publication (after a Watchtower campaign) still looks like:
 
 ```bash
-# On a launch client, after pulling sanitized artifacts from the campaign Job:
-export ALPHA_ROOT=/path/to/alpha-lab
+# Coding evidence → alpha-lab; ops/Sapphire/ikigai → friday-labs
+export ALPHA_ROOT=/path/to/alpha-lab   # or friday-labs for ops
 # Do not regenerate an active evidence index during scaffolding / Phases 0-6.
 # bin/alpha qualify --manifest   # only after protocol criteria pass
 ```

@@ -1,18 +1,26 @@
 # Scenario integrity baselines (oracle-pass / nop-fail)
 
-Qualification promotion (Phase 7) **requires** matching baseline artifacts for the
-exact **scenario content hash** and **Alpha harness revision**. Phase 3 only
-scaffolds the process and records real control runs: it does **not** invent
-green results and does **not** publish an active evidence index.
+Qualification promotion (Phase 7) **requires** matching baseline artifacts for
+the exact **scenario content hash** and harness revision. Phase 3 only scaffolds
+the process and records real control runs: it does **not** invent green results
+and does **not** publish an active evidence index.
 
-## Required pair
+## Where baselines live
 
-For scenario `ikigai-dot` (and later every lab-owned scenario):
+| Domain | Location |
+|---|---|
+| Ops / Sapphire / `ikigai-dot` | [`friday-labs` baselines](https://github.com/bstruong/friday-labs) |
+| Future alpha-lab coding scenarios | `baselines/<scenario_id>/` in this repo |
+
+This directory currently holds the **process documentation** only. Ops/ikigai
+oracle-pass / nop-fail artifacts moved to friday-labs with the FRIDAY cutover.
+
+## Required pair (per scenario)
 
 | Artifact | Expected outcome | Purpose |
 |---|---|---|
 | `oracle-pass__<scenario_hash>__<harness_rev>.json` | all tasks pass | Graders accept the committed solutions |
-| `nop-fail__<scenario_hash>__<harness_rev>.json` | empty agent gets no credit | Nop must not pass; scored fails preferred (Alpha may still classify JSON missing-output under `exit_reason=nop` as infra-invalid: recorded honestly, not inventing green) |
+| `nop-fail__<scenario_hash>__<harness_rev>.json` | empty agent gets no credit | Nop must not pass; scored fails preferred (harness may still classify JSON missing-output under `exit_reason=nop` as infra-invalid: recorded honestly, not inventing green) |
 
 Both files must embed:
 
@@ -26,24 +34,22 @@ Both files must embed:
 ## Record (diagnostic / Watchtower Job)
 
 Prefer recording inside a Watchtower campaign Job. A laptop may run the same
-script only as a **non-promotable diagnostic** (local Alpha + lab checkout):
+script only as a **non-promotable diagnostic**:
 
 ```bash
-# From a machine that can invoke Alpha; graded suite promotion still requires
-# Watchtower Jobs for model evidence: these controls are zero-model integrity.
-# Both env vars are required (script fails if unset).
-export ALPHA_LAB_ROOT=/path/to/alpha-lab
-export ALPHA_REPO=/path/to/alpha
-./scripts/record-scenario-baselines.sh ikigai-dot
+# Ops/ikigai baselines: use a friday-labs checkout as the lab root.
+export ALPHA_LAB_ROOT=/path/to/friday-labs   # or a future coding lab root here
+export ALPHA_REPO=/path/to/alpha             # or friday harness when applicable
+./scripts/record-scenario-baselines.sh <scenario_id>
 ```
 
-Artifacts land under `baselines/<scenario_id>/`.
+Artifacts land under `$ALPHA_LAB_ROOT/baselines/<scenario_id>/`.
 
 ## Validate before any future promote
 
 ```bash
 ./scripts/validate-phase3-evidence-rules.sh
-# Later (Phase 7 promote path / Alpha qualify gate):
+# Later (Phase 7 promote path / qualify gate):
 # require oracle-pass + nop-fail for the current scenario_hash + harness_rev
 ```
 
